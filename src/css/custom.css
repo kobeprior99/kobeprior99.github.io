@@ -232,52 +232,101 @@ footer {
     padding: 0 40px;
 }
 
-.about-image img {
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(100, 160, 220, 0.2);
+/* entrance animation */
+@media (prefers-reduced-motion: no-preference) {
+    .about-image,
+    .about-bio {
+        animation: fadeUp 0.7s ease-out both;
+    }
+
+    .about-bio {
+        animation-delay: 0.12s;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
 }
 
 .bio-name-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
+}
+
+.bio-name-row h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
 }
 
 .hkn-badge {
     display: block;
     flex-shrink: 0;
-    margin-bottom: 16px; /* tweak this value to taste */
 }
 
-.bio-name-row h1 {
-    margin: 0;
-}
-
-.about-bio h1 {
-    font-size: 2rem;
-    color: var(--text);
+.about-bio .bio-location {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
     margin-bottom: 16px;
 }
 
+/* focus chips */
+.bio-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-bottom: 28px;
+}
+
+.bio-chips li {
+    font-size: 0.8rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text);
+}
+
+/* body text */
 .about-bio p {
     font-size: 1rem;
-    line-height: 1.8;
-    color: var(--text);
-    margin-bottom: 24px;
-}
-
-.bio-location {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-top: -12px;
+    line-height: 1.75;
+    max-width: 62ch;
     margin-bottom: 20px;
-    letter-spacing: 0.03em;
+    color: color-mix(in srgb, var(--text) 90%, transparent);
 }
 
-.resume-link {
+/* links */
+.inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+}
+
+.inline-link:hover {
+    text-decoration-color: var(--accent);
+}
+
+/* buttons */
+.bio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.bio-actions .btn {
     text-decoration: none;
     color: var(--text);
     font-size: 0.95rem;
@@ -287,11 +336,19 @@ footer {
     background: var(--glass-bg);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s;
 }
 
-.resume-link:hover {
+.bio-actions .btn:hover {
     background: var(--blue-tint);
+    transform: translateY(-2px);
+}
+
+.bio-actions .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: transparent;
+    font-weight: 600;
 }
 
 
@@ -678,12 +735,6 @@ html.dark .crest-dark { display: block; }
         margin-bottom: 16px; /* tweak this value to taste */
     }
 
-    .about-image img {
-        max-width: 220px;
-        height: auto;
-        margin: 0 auto;
-        display: block;
-    }
     .hkn-badge-light,
         .hkn-badge-dark {
             display: none;
@@ -691,6 +742,10 @@ html.dark .crest-dark { display: block; }
 
         html:not(.dark) .hkn-badge-light { display: block; }
         html.dark        .hkn-badge-dark  { display: block; }
+.bio-name-row h1 { font-size: 2rem; }
+.bio-chips,
+.bio-actions { justify-content: center; }
+.about-bio p { margin-left: auto; margin-right: auto; }
 }
 
 @media (max-width: 480px) {

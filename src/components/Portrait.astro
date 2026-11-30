@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import headshot from "../assets/Headshot.jpg";
+---
+
+<div class="portrait">
+  <Image
+    src={headshot}
+    alt="Kobe Prior"
+    width={500}
+    height={500}
+    loading="eager"
+    quality={100}
+    class="portrait-img"
+  />
+</div>
+
+<style>
+.portrait {
+    width: min(100%, 360px);
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.portrait :global(.portrait-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    box-shadow: 0 8px 32px rgba(100, 160, 220, 0.2); /* optional, from your old rule */
+}
+
+@media (max-width: 768px) {
+    .portrait {
+        width: min(100%, 240px); /* replaces the old 220px cap */
+    }
+}
+</style>

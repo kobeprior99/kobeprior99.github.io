@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Portrait from "../components/Portrait.astro";
+import Bio from "../components/Bio.astro";
 import Timeline from "../components/Timeline.astro";
 import WeeksGrid from "../components/WeeksGrid.astro";
-import { Image } from "astro:assets";
-import headshot from "../assets/Headshot.jpg";
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
@@ -13,88 +13,9 @@ import headshot from "../assets/Headshot.jpg";
   <section id="about">
     <div class="about-grid">
       <div class="about-image">
-        <Image
-          src={headshot}
-          alt="Kobe Prior"
-          width={500}
-          loading="eager"
-          quality={100}
-          style="height: auto;"
-        />
+        <Portrait />
       </div>
-      <div class="about-bio">
-        <div class="bio-name-row">
-          <h1>Kobe Prior</h1>
-          <!-- handling auto swapping with css -->
-          <img
-            src="/hkn-logo-minimal-light.svg"
-            alt="IEEE Eta Kappa Nu"
-            width="36"
-            height="36"
-            class="hkn-badge hkn-badge-light"
-          />
-          <img
-            src="/hkn-logo-minimal-dark.svg"
-            alt=""
-            width="36"
-            height="36"
-            class="hkn-badge hkn-badge-dark"
-            aria-hidden="true"
-          />
-        </div>
-        <p class="bio-location">
-          Golden, CO · M.S. Electrical Engineering Candidate
-        </p>
-        <p>
-          I’m an Electrical Engineer from{" "}
-          <a href="https://www.mines.edu/" target="_blank" class="inline-link">
-            Colorado School of Mines
-          </a>{" "}
-          currently pursuing my Master’s Thesis program, which I expect to complete
-          in May 2027. My professional interests include signal processing, communications,
-          and antenna systems. I’ve had the opportunity to conduct hands-on research
-          in the{" "}
-          <a
-            href="https://arc.elsherbeni.com/"
-            target="_blank"
-            class="inline-link"
-          >
-            Antennas, RFID, and Computational Electromagnetics (ARC)
-          </a>{" "}
-          group under{" "}
-          <a
-            href="https://scholar.google.com/citations?user=B3mIYBMAAAAJ&hl=en"
-            target="_blank"
-            class="inline-link"
-          >
-            Atef Elsherbeni
-          </a>, while also gaining industry experience through internships at{" "}
-          <a href="https://www.rincon.com/" target="_blank" class="inline-link">
-            Rincon Research Corporation
-          </a>{" "}
-          and{" "}
-          <a href="https://www.zai.com/" target="_blank" class="inline-link">
-            Zeta Associates
-          </a> which led to a full-time opportunity at  <a href="https://www.anduril.com/" target="_blank" class="inline-link">
-            Anduril Industries 
-          </a> as an Electrical Engineer on the Battlespace Awareness team. Along the way, I’ve been honored with multiple Dean’s List
-          recognitions and the Outstanding Graduating Senior Award—achievements
-          I’m proud of, but that only represent the beginning of what I hope to
-          accomplish in the field.
-        </p>
-        <a href="/Resume.pdf" target="_blank" class="resume-link"
-          >View My Resume →</a
-        >
-        <a
-            href="https://buymeacoffee.com/kobeprior"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="resume-link"
-            style="margin-left: 12px;"
-          >
-          ☕ Buy Me a Coffee
-        </a>
-      </div>
+      <Bio />
     </div>
   </section>
   <WeeksGrid />
