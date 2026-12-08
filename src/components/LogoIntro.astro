@@ -1,0 +1,154 @@
+---
+// First-visit logo reveal: draws the Smith chart, adds the initials, then flies
+// into the header logo. The artwork is read from public/favicon.svg at build time.
+// The pen paths below trace that artwork, so re-trace them if the logo changes.
+import { readFileSync } from "node:fs";
+
+const svg = readFileSync("public/favicon.svg", "utf8");
+const logoPath = svg.match(/<path[^>]*?\sd="([^"]+)"/s)![1];
+
+// Smooth curve through a list of "x,y" points (Catmull-Rom to Bezier).
+function pen(points: string) {
+    const p = points.split(" ").map((s) => s.split(",").map(Number));
+    let d = `M${p[0]}`;
+    for (let i = 0; i < p.length - 1; i++) {
+        const a = p[i - 1] ?? p[i], b = p[i], c = p[i + 1], e = p[i + 2] ?? c;
+        d += `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c}`;
+    }
+    return d;
+}
+
+// [path, start ms, duration ms]
+const strokes: [string, number, number][] = [
+    ["M944,512A432,432 0 1 1 944,511.5Z", 0, 900],
+    ["M78,512H238", 500, 300],
+    ["M782,512H946", 750, 250],
+    // upper half
+    ...[
+        "940,510 930,465 905,430 870,408 830,402 800,408 777,418",
+        "940,511 885,503 840,480 800,445 779,416",
+        "924,442 905,400 870,360 830,330 780,305 725,298 670,305 612,330 574,358 566,364",
+        "917,407 890,358 850,305 808,248 748,205 735,198 680,172 600,162 521,170 450,195 390,232 348,275 320,312 294,357 291,364",
+        "911,368 880,305 830,235 766,172 755,183 742,200 730,240 727,298 732,350 746,382 764,398",
+        "512,80 515,115 524,168 543,230 575,288 606,328 635,357 643,365",
+        "253,168 270,193 300,227 345,274 390,314 422,342 447,357 458,362",
+    ].map((s, i): [string, number, number] => [pen(s), 800 + i * 70, 650]),
+    // lower half
+    ...[
+        "940,516 935,560 905,598 860,620 815,622 780,607 755,590 744,574",
+        "940,515 880,524 830,550 800,575 778,603 765,622 745,660 730,700 725,735 730,778 743,820 755,846 765,857",
+        "925,578 905,630 870,675 820,710 760,729 725,731 680,722 640,708 614,693 590,683 569,667",
+        "924,618 900,677 860,737 810,787 765,815 743,823 700,842 640,858 580,862 525,852 480,838 430,812 385,778 345,742 318,703 295,667",
+        "925,616 905,680 865,750 818,807 790,835 764,856",
+        "906,641 880,690 840,745 790,790 743,814",
+        "940,513 860,519 810,533 765,558 740,577 700,595 650,642 620,678 575,742 545,795 526,852 515,900 512,944",
+        "238,840 290,783 340,735 385,693 410,675 434,667",
+    ].map((s, i): [string, number, number] => [pen(s), 870 + i * 70, 650]),
+];
+
+const letters = [
+    "258,382 515,382 515,642 258,642",
+    "532,382 695,382 738,400 766,445 766,510 742,552 695,572 602,572 602,642 532,642",
+];
+---
+
+<div id="logo-intro" aria-hidden="true">
+    <div class="backdrop"></div>
+    <svg class="mark" viewBox="0 0 1024 1024">
+        <defs>
+            <path id="kp-art" d={logoPath} />
+            <mask id="kp-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                <g fill="none" stroke="#fff" stroke-width="26">
+                    {strokes.map(([d, start, dur]) => (
+                        <path d={d} pathLength="1" data-start={start} data-dur={dur} />
+                    ))}
+                </g>
+                {letters.map((points) => <polygon points={points} fill="#000" />)}
+            </mask>
+            <clipPath id="kp-letters">
+                {letters.map((points) => <polygon points={points} />)}
+            </clipPath>
+        </defs>
+        <use class="chart" href="#kp-art" mask="url(#kp-pen)" />
+        <g class="initials"><use href="#kp-art" clip-path="url(#kp-letters)" /></g>
+    </svg>
+</div>
+
+<style>
+    #logo-intro { display: none; position: fixed; inset: 0; z-index: 1000; cursor: pointer; }
+    :global(html.intro) #logo-intro { display: block; }
+    :global(html.intro #logo) { visibility: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bg); }
+    .mark {
+        --size: min(70vmin, 420px);
+        position: absolute;
+        width: var(--size);
+        height: var(--size);
+        left: calc(50% - var(--size) / 2);
+        top: calc(50% - var(--size) / 2);
+        fill: #113c67;
+        transform-origin: 0 0;
+    }
+    :global(html.dark) .mark { filter: invert(1); }
+    [data-start] { stroke-dasharray: 1 2; stroke-dashoffset: 1.001; }
+    .initials { opacity: 0; transform-origin: 512px 512px; }
+</style>
+
+<script>
+    const root = document.documentElement;
+    const intro = document.getElementById("logo-intro")!;
+    const logo = document.getElementById("logo")!;
+    const mark = intro.querySelector<SVGSVGElement>(".mark")!;
+    const running: Animation[] = [];
+    let done = false;
+
+    function finish() {
+        if (done) return;
+        done = true;
+        root.classList.remove("intro");
+        running.forEach((a) => a.cancel());
+        intro.remove();
+        removeEventListener("keydown", finish);
+        removeEventListener("resize", finish);
+    }
+
+    function animate(el: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
+        const a = el.animate(frames, { fill: "forwards", ...options });
+        running.push(a);
+        return a;
+    }
+
+    async function play() {
+        intro.addEventListener("click", finish);
+        addEventListener("keydown", finish);
+        addEventListener("resize", finish);
+
+        intro.querySelectorAll<SVGPathElement>("[data-start]").forEach((p) => {
+            animate(p, [{ strokeDashoffset: 1.001 }, { strokeDashoffset: 0 }], {
+                delay: Number(p.dataset.start),
+                duration: Number(p.dataset.dur),
+                easing: "ease-in-out",
+            });
+        });
+
+        const initials = animate(
+            intro.querySelector(".initials")!,
+            [{ opacity: 0, transform: "scale(0.85)" }, { opacity: 1, transform: "scale(1)" }],
+            { delay: 1850, duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" },
+        );
+        await initials.finished;
+
+        const from = mark.getBoundingClientRect();
+        const to = logo.getBoundingClientRect();
+        const timing = { delay: 350, duration: 800, easing: "cubic-bezier(.7,0,.2,1)" };
+        animate(intro.querySelector(".backdrop")!, [{ opacity: 1 }, { opacity: 0 }], timing);
+        await animate(mark, [
+            { transform: "none" },
+            { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})` },
+        ], timing).finished;
+        finish();
+    }
+
+    // Cancelled animations reject; that only happens when the intro is skipped.
+    if (root.classList.contains("intro")) play().catch(finish);
+</script>
