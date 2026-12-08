@@ -11,7 +11,7 @@
     height: 100%;
     opacity: 1;
     pointer-events: none;
-    z-index: 0;
+    z-index: -1;
   }
   html:not(.dark) #sine-bg {
     opacity: .4;
@@ -34,7 +34,7 @@
     sumBuf = new Float32Array(Math.ceil(W / STEP) + 2);
   }
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { resize(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(); });
 
   const waves = [
     { freq: 0.008, amp:  76, speed: 0.18, phase: 0.0, boost: 1, opacity: 0.32, width: 1.2, k: 1, rank: 0, hue: 0 },
@@ -104,6 +104,7 @@
   }
 
   let t = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
@@ -219,7 +220,7 @@
     }
 
     t += DT;
-    requestAnimationFrame(draw);
+    if (!still) requestAnimationFrame(draw);
   }
 
   draw();

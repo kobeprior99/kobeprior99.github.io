@@ -37,3 +37,18 @@ export function resolveProjectImage(publicPath: string): ImageMetadata {
 export function resolveEducationImage(publicPath: string): ImageMetadata {
   return resolve(educationImages, publicPath);
 }
+
+// PDFs in src/assets are only published if imported, so map each path to its built URL.
+const projectFiles = import.meta.glob<string>("/src/assets/projects/**/*.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+/** Local "/projects/x.pdf" -> built URL; external links pass through. */
+export function resolveResource(path: string): string {
+  if (!path.startsWith("/projects/")) return path;
+  const url = projectFiles[`/src/assets${path}`];
+  if (!url) throw new Error(`resolveResource: no file found for "${path}"`);
+  return url;
+}

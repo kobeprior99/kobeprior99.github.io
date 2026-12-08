@@ -2,27 +2,16 @@
    CSS VARIABLES — LIGHT & DARK
    ============================================================ */
 html:not(.dark) {
-    --bg: #f0f0f0;
-    --bg-secondary: #e8f4fb;
-    --text: #333;
-    --text-muted: #5a7a9a;
-    --blue-tint: rgba(180, 210, 240, 0.35);
-    --glass-bg: rgba(180, 210, 240, 0.2);
-    --glass-border: rgba(255, 255, 255, 0.5);
-    --shadow: rgba(100, 160, 220, 0.15);
-    --accent: #1a3a5c;
+    --bg: #f4f6f8; --surface: #ffffff; --text: #17212d; --text-muted: #4d6075;
+    --accent: #1a3a5c; --glass-border: rgba(23, 33, 45, 0.12);
+    --glass-bg: var(--surface); --blue-tint: #e6ecf2; --shadow: transparent;
 }
 
 html.dark {
-    --bg: #0e1b2a;
-    --bg-secondary: #1a2a3a;
-    --text: #e8f4fd;
-    --text-muted: #8aafc8;
-    --blue-tint: rgba(30, 60, 100, 0.5);
-    --glass-bg: rgba(20, 40, 70, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --shadow: rgba(0, 0, 0, 0.4);
-    --accent: #dacb56;
+    --bg: #0e1b2a; --surface: #15253a; --text: #e8f0f7; --text-muted: #9ab2c8;
+    --accent: #dacb56; --glass-border: rgba(232, 240, 247, 0.1);
+    --glass-bg: var(--surface); --blue-tint: #1e334d; --shadow: transparent;
+    color-scheme: dark;
 }
 
 
@@ -43,8 +32,9 @@ body {
     flex-direction: column;
     background-color: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
-    transition: background-color 0.3s, color 0.3s;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
 }
 
 main {
@@ -71,10 +61,7 @@ main {
    ============================================================ */
 header {
     background: var(--blue-tint);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--glass-border);
-    box-shadow: 0 4px 24px var(--shadow);
     color: var(--text);
     padding: 10px 20px;
     display: flex;
@@ -110,18 +97,16 @@ nav a {
     border-radius: 8px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     transition: background 0.2s;
 }
 
 nav a:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--blue-tint);
 }
 
 nav a.active-link {
-    background: rgba(180, 210, 240, 0.6);
-    border-color: rgba(100, 160, 220, 0.7);
+    background: var(--blue-tint);
+    border-color: var(--accent);
     font-weight: 600;
 }
 
@@ -145,10 +130,7 @@ nav a.active-link {
    ============================================================ */
 footer {
     background: var(--blue-tint);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--glass-border);
-    box-shadow: 0 -4px 24px var(--shadow);
     padding: 24px 20px;
     margin-top: 60px;
     color: var(--text);
@@ -201,13 +183,11 @@ footer {
     border-radius: 8px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     transition: background 0.2s;
 }
 
 .footer-links a:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--blue-tint);
 }
 
 .footer-copy {
@@ -262,7 +242,6 @@ footer {
     margin: 0;
     font-size: 2.4rem;
     line-height: 1.1;
-    letter-spacing: -0.01em;
     color: var(--text);
 }
 
@@ -274,7 +253,6 @@ footer {
 .about-bio .bio-location {
     font-size: 0.9rem;
     color: var(--text-muted);
-    letter-spacing: 0.03em;
     margin-bottom: 16px;
 }
 
@@ -334,22 +312,13 @@ footer {
     border-radius: 8px;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     transition: background 0.2s, transform 0.2s;
 }
 
 .bio-actions .btn:hover {
     background: var(--blue-tint);
-    transform: translateY(-2px);
 }
 
-.bio-actions .btn-primary {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: transparent;
-    font-weight: 600;
-}
 
 
 /* ============================================================
@@ -389,7 +358,7 @@ footer {
 .filter-btn.active,
 .filter-btn:hover {
     background: var(--blue-tint);
-    border-color: rgba(100, 160, 220, 0.7);
+    border-color: var(--accent);
 }
 
 .projects-grid {
@@ -409,15 +378,10 @@ footer {
     overflow: hidden;
     border: 1px solid var(--glass-border);
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 20px var(--shadow);
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 32px var(--shadow);
 }
 
 .project-image img {
@@ -510,7 +474,6 @@ footer {
     object-fit: cover;
     border-radius: 16px;
     margin-bottom: 32px;
-    box-shadow: 0 8px 32px var(--shadow);
 }
 
 .detail-content h1 {
@@ -540,7 +503,6 @@ footer {
 .carousel-track-wrapper {
     overflow: hidden;
     border-radius: 16px;
-    box-shadow: 0 8px 32px var(--shadow);
 }
 
 .carousel-track {
@@ -564,7 +526,6 @@ footer {
     top: 50%;
     transform: translateY(-50%);
     background: var(--glass-bg);
-    backdrop-filter: blur(8px);
     border: 1px solid var(--glass-border);
     color: var(--text);
     border-radius: 50%;
@@ -594,7 +555,7 @@ footer {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(100, 160, 220, 0.3);
+    background: var(--accent);
     cursor: pointer;
     transition: background 0.2s;
 }
@@ -636,7 +597,6 @@ footer {
     font-size: 1.1rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
-    letter-spacing: 0.01em;
 }
 
 .project-resources ul {
@@ -680,18 +640,18 @@ html:not(.dark) #theme-toggle {
 }
 
 html.dark nav a.active-link {
-    background: rgba(30, 80, 140, 0.6);
-    border-color: rgba(100, 180, 255, 0.4);
+    background: var(--blue-tint);
+    border-color: var(--accent);
 }
 
 html.dark .read-more {
-    color: #a8d4f5;
-    background: rgba(30, 80, 140, 0.4);
-    border-color: rgba(100, 180, 255, 0.3);
+    color: var(--text);
+    background: var(--blue-tint);
+    border-color: var(--accent);
 }
 
 html.dark .read-more:hover {
-    background: rgba(30, 80, 140, 0.6);
+    background: var(--blue-tint);
 }
 
 .hkn-badge-dark  { display: none; }
@@ -762,3 +722,23 @@ html.dark .crest-dark { display: block; }
         font-size: 0.78rem;
     }
 }
+
+/* base (replaces Bootstrap) */
+img, svg { vertical-align: middle; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#theme-toggle { color: var(--text); font-size: 0.85rem; }
+html:not(.dark) #theme-toggle { filter: none; }
+.dot { border: 0; padding: 0; width: 12px; height: 12px; background: var(--glass-border); }
+.dot.active { background: var(--accent); }
+.carousel-slide img { object-fit: contain; background: var(--surface); }
+@media (max-width: 768px) {
+    .project-detail, .projects-container { padding: 0 20px; margin-block: 40px; }
+    .carousel-slide img { height: 260px; }
+}
+@media (max-width: 480px) { .filter-buttons { gap: 8px; } .filter-btn { padding: 8px 12px; } }
+
+#theme-toggle { display: grid; place-items: center; min-width: 36px; }
+.icon-sun, html.dark .icon-moon { display: none; }
+html.dark .icon-sun { display: block; }

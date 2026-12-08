@@ -18,7 +18,7 @@ export const timeline: TimelineItem[] = [
       year: "Fall 2022",
       role: "Started B.S. in Electrical Engineering",
       org: "Colorado School of Mines",
-      desc: "Began undergraduate studies in Electrical Engineering, focusing on getting initial exposure to undergraduate research through First-Year Innovation and Research Scholar Training(FIRST)",
+      desc: "Began undergraduate studies in Electrical Engineering, focusing on getting initial exposure to undergraduate research through First-Year Innovation and Research Scholar Training (FIRST)",
       tags: ["Undergraduate Research", "Electrical Engineering"],
   },
   {
@@ -65,7 +65,7 @@ export const timeline: TimelineItem[] = [
       year: "Fall 2025",
       role: "IEEE Eta Kappa Nu (HKN) Honor Society Inductee",
       org: "IEEE HKN - Nu Pi Colorado School of Mines Chapter",
-      desc: "Was inducted into the IEEE Eta Kappa Nu (HKN) Honor Society as a Senior, recognizing academic excellence and leadership in the field of electrical engineering. Became News Correspondant chair for the Nu Pi chapter, responsible for sharing news and updates with members and the broader community.",
+      desc: "Was inducted into the IEEE Eta Kappa Nu (HKN) Honor Society as a Senior, recognizing academic excellence and leadership in the field of electrical engineering. Became News Correspondent chair for the Nu Pi chapter, responsible for sharing news and updates with members and the broader community.",
       tags: ["Honor Society"],
   },
 
@@ -92,9 +92,9 @@ export const timeline: TimelineItem[] = [
   },
   {
       year: "Fall 2026",
-      role: "RF Engineer ",
+      role: "Electrical Engineer",
       org: "Anduril Industries",
-      desc: "Accepted a full-time position on the Battlespace Awareness team at Anduril Industries.",
+      desc: "Accepted a full-time position on the RF integration team at Anduril Industries.",
       tags: ["Radar", "RF Engineering"],
   },
   {
@@ -108,7 +108,7 @@ export const timeline: TimelineItem[] = [
       year: "2026 — Present",
       role: "Master's Thesis Researcher",
       org: "Colorado School of Mines · ARC Group",
-      desc: "Conducting graduate research involving the experimental characerization of scattering interactions under structured beam illumination using a custom phased array system.",
+      desc: "Conducting graduate research involving the experimental characterization of scattering interactions under structured beam illumination using a custom phased array system.",
       tags: ["Antennas", "Phased Arrays", "Electromagnetics"],
   },
 ];
