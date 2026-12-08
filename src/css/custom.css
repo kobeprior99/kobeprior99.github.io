@@ -742,3 +742,22 @@ html:not(.dark) #theme-toggle { filter: none; }
 #theme-toggle { display: grid; place-items: center; min-width: 36px; }
 .icon-sun, html.dark .icon-moon { display: none; }
 html.dark .icon-sun { display: block; }
+
+/* quiet navbar */
+header { background: var(--bg); padding: 8px max(20px, calc((100% - 1020px) / 2)); }
+header nav { gap: 4px; align-items: center; }
+header nav a, html.dark header nav a.active-link, header nav a.active-link {
+    background: none; border: 0; border-radius: 0; padding: 8px 12px;
+    font-size: 0.95rem; font-weight: 500; color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+}
+header nav a:hover { background: none; color: var(--text); }
+header nav a.active-link, html.dark header nav a.active-link {
+    color: var(--text); border-bottom-color: var(--accent);
+}
+header #theme-toggle { background: none; border: 0; width: 36px; height: 36px; padding: 0; margin-left: 8px; }
+header #theme-toggle:hover { background: var(--blue-tint); }
+@media (max-width: 480px) {
+    header nav a { padding: 8px 6px; font-size: 0.85rem; }
+    header #theme-toggle { margin-left: 0; }
+}
