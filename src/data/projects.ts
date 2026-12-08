@@ -15,8 +15,7 @@ export interface Project {
   resources ? : ProjectResources[];
   model3d ? : string; // path to the web-friendly .glb, e.g. "/models/parray/board.glb"
 }
-
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "phased-array",
     title: "Custom Phased Array for Scattering Analysis",
@@ -24,7 +23,7 @@ export const projects: Project[] = [
     fullDescription: "I first started working on this project during the Fall semester of my senior year of undergraduate studies at Mines in a course called Phased Arrays and Scattering Applications. The core component of the low-cost 16 port phasing network is the PE44820 digital phase shifter from Peregrine Semiconductor. The phase shifters share three digital lines (SPI), and are controlled by an STM microcontroller which receives commands over USB from a computer hosting a graphical user interface, parses the commands into phase words and sends them to each phase shifter with a unique 4 bit address that allow each phase shifter to be individually controlled. Then a full-duplex software defined radio can be used as a signal source and sink for the system allowing radar like characterization of scattering or demonstration of coarse angle of arrival estimation.",
     images: ["/projects/parray/PArray.jpg","/projects/parray/block-diagram.png", "/projects/parray/parray2.jpg", "/projects/parray/parray3.jpg", "/projects/parray/parray4.jpg", "/projects/parray/parray5.jpg", "/projects/parray/parray6.jpg","/projects/parray/Array_Configuration.png"],
     tags: ["RF", "Antenna Systems", "SDR", "Embedded Design"],
-    category: ["hardware"],
+    category: ["hardware","software"],
     resources: [
         {
           label: "Target Illumination by Structured Beam for Advanced Radar Scattering Analysis",
@@ -91,7 +90,7 @@ In communication mode, the array is designed to steer toward a desired signal an
     fullDescription: `In mining applications, conical-type rock picks are used in machines like continuous miners and long-wall shearers. These picks today are changed based on instincts, and these instincts cost the mining industry in particular an estimated 43 million dollars in lost revenue per year. This is because when one pick wears down, if it isn't replaced in time, adjacent picks are more likely to fail quicker because of uneven wearing, which causes cascading failures. The drum of the mining machine itself can be damaged in catastrophic cases, causing very long downtimes. In a coal mine, a minute of downtime could equate to a thousand dollars lost. Our team implemented an intelligent sensing system that can measure the loads experienced on the pick and the vibrational harmonics to both characterize the rock that is being cut into as well as predict the wear status of each pick. Rock characterization serves two benefits for mine efficiency; first, by cutting only your desired mineral, you save the processors of the raw material lots of time sifting out unvaluable materials. Also, cutting into abrasive, harder rocks can reduce the time each rock pick lasts, meaning more downtime to replace them. Preliminary implementation of a 43-feature neural network proved to be effective in differentiating rock-type coal simulants vs hard rock simulants with 86 percent accuracy using 0.1s windows of data from the smart picks outputs (acceleration and capcitance readings from load cell).`,
     images: ["/projects/smart_pick/Smart_Pick.png", "/projects/smart_pick/smartpick2.jpg", '/projects/smart_pick/smartpick3.jpg', '/projects/smart_pick/smartpick4.jpg'],
     tags: ["Printed Circuit Board Design", "Embedded Systems", "Sensor Integration", "Data Analysis"],
-    category: ["hardware"], 
+    category: ["hardware","software"], 
     resources: [
       {
         label: "Final Design Report",
@@ -121,7 +120,30 @@ In communication mode, the array is designed to steer toward a desired signal an
     tags: ["Passive MW Devices", "Keysight ADS", "Filter Design"],
     category: ["hardware"]
   },
-
+  {
+    slug: "Hankel",
+    title: "Hankel Method for System identification",
+    description: "In an exploratory effort Team Rolled Hankels worked on system identificaiton using Eigensystem Realization Algorithm (ERA) which organizes a systems impulse response into a Hankel matrix to extract Markov parameters and characterize the system experimentally. As an extension the team explored how this method could be applied to measure changes in a system overtime while a known harmonic input was applied at the input",
+    fullDescription: `Several real world systems behave similarly to RLC-equivalent circuits. Electromechanical systems or piezoelectric
+    systems act in a way that the resistance inductance and the
+    capacitance change based on external factors. Applications extend
+    to tunable radio frequency (RF) filters, adaptive matching net-
+    works, or even battery equivalent circuits. Characterizing how
+    inputs are transformed into outputs is essential to controlling
+    systems or predicting their outputs overtime. Hankel-based
+    system identification and reduced order modeling are potential
+    avenues to solve this problem.`,
+    images: ["/projects/Hankel/Logo.png","/projects/Hankel/graph.png","/projects/Hankel/Second_order_estimate.png","/projects/Hankel/real-time.png"],
+    tags: ["Control Theory", "MATLAB", "System Identification"],
+    category: ["software"],
+    resources: [
+        {
+          label: "Presentation: Exploring the Efficacy of Real-Time Hankel-Based System Identificaiton and Reduced-Order Modeling of Variable Passive Electronic Networks",
+          url: "/projects/Hankel/Final_Presentation.pdf",
+          type: "presentation"
+        }
+      ],
+  },
   {
     slug: "1DFDFD",
     title: "1D Finite-Difference Frequency-Domain for Multi-layer Structure Scattering",
@@ -372,3 +394,18 @@ The backend is a threaded Python HTTP server built only on the standard library,
     category: ["hardware"]
   }
 ];
+const order = [
+  "phased-array", "RRA", "Drone-Localization","smart_pick", "Bent_Pipe", "kalman_filter",
+  "low_noise_amplifier", "BPF", "patch-antenna", "1DFDFD", "Antenna_Demo",
+  "Hankel",  "IR eavesdropper", "SEED_BOT", "powersupply",
+  "Monopoly", "hkn-coin", "Stegonagraphy",
+];
+
+const rank = (slug: string) => {
+  const i = order.indexOf(slug);
+  return i === -1 ? order.length : i; // unlisted projects go last
+};
+
+export const projects: Project[] = [...allProjects].sort(
+  (a, b) => rank(a.slug) - rank(b.slug)
+);
