@@ -62,6 +62,28 @@ export const projects: Project[] = [
       ],
   },
 
+{
+    slug: "RRA",
+    title: "Reconfigurable Reflectarray for Biological Monitoring",
+    description: "A modular, 518-element reconfigurable reflectarray that uses ambient Wi-Fi signals for non-invasive beehive monitoring and wireless link optimization.",
+    fullDescription: `Team Bumble Beam's proposal for the 2027 IEEE AP-S Student Design Contest explores how everyday Wi-Fi signals can monitor honeybee colonies without opening the hive. The system is designed to be passive and receive-only, using unmodified commercial Wi-Fi transmitters as illuminators.
+
+The proposed 5.6 GHz reflectarray consists of 14 identical subarrays of 37 circular unit cells each, arranged in a hexagonal lattice. Each of the 518 elements switches between two reflection phase states. Preliminary HFSS simulations of an ideal unit cell achieved a 180° phase difference, with more than 150° maintained across 120 MHz.
+
+A single microcontroller sets the element states through cascaded shift registers, with a full 518-bit update measured at 748 µs. A software-defined radio feeds signal measurements to a genetic algorithm, which optimizes the element states and builds a codebook of beam directions.
+
+In communication mode, the array is designed to steer toward a desired signal and suppress interference. In sensing mode, it will scan known locations and analyze Wi-Fi channel state information for Doppler signatures of hive activity. Planned demonstrations use motor-driven, 3D-printed bee surrogates. The estimated bill of materials is about $650, well under the $1,500 limit.`,
+    images: ["/projects/RRA/System_Diagram.jpeg","/projects/RRA/unit_cell.png"],
+    tags: ["RRA", "Bistatic Radar", "Biological Monitoring", "RIS Unit Cell Design", "PCB Design", "HFSS Simulation"],
+    category: ["software", "hardware"],
+    resources: [
+        {
+          label: "First Proposal Draft",
+          url: "/projects/RRA/APS_First_Draft.pdf",
+          type: "report"
+        },
+      ],
+  },
   {
     slug: 'smart_pick',
     title: "Smart Pick for Rock Cutting",
