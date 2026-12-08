@@ -73,7 +73,7 @@ The proposed 5.6 GHz reflectarray consists of 14 identical subarrays of 37 circu
 A single microcontroller sets the element states through cascaded shift registers, with a full 518-bit update measured at 748 µs. A software-defined radio feeds signal measurements to a genetic algorithm, which optimizes the element states and builds a codebook of beam directions.
 
 In communication mode, the array is designed to steer toward a desired signal and suppress interference. In sensing mode, it will scan known locations and analyze Wi-Fi channel state information for Doppler signatures of hive activity. Planned demonstrations use motor-driven, 3D-printed bee surrogates. The estimated bill of materials is about $650, well under the $1,500 limit.`,
-    images: ["/projects/RRA/System_Diagram.jpeg","/projects/RRA/unit_cell.png"],
+    images: ["/projects/RRA/System_Diagram.png","/projects/RRA/unit_cell.png"],
     tags: ["RRA", "Bistatic Radar", "Biological Monitoring", "RIS Unit Cell Design", "PCB Design", "HFSS Simulation"],
     category: ["software", "hardware"],
     resources: [
