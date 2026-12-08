@@ -8,11 +8,11 @@ const msPerWeek = 1000 * 60 * 60 * 24 * 7;
 const weeksLived = Math.floor((now.getTime() - birthDate.getTime()) / msPerWeek);
 ---
 <section id="weeks-grid">
-  <h2 class="section-header">My Life in Weeks</h2>
+  <h2 class="section-header">My life in weeks</h2>
   <p class="weeks-subtitle">
     {weeksLived.toLocaleString()} weeks lived out of {totalWeeks.toLocaleString()} ({totalYears} years)
   </p>
-  <div class="grid-container">
+  <div class="grid-container" aria-hidden="true">
     {Array.from({ length: totalWeeks }).map((_, i) => (
       <div class={`week-square ${i < weeksLived ? "lived" : "future"}`}></div>
     ))}
@@ -49,11 +49,8 @@ const weeksLived = Math.floor((now.getTime() - birthDate.getTime()) / msPerWeek)
     border: 1px solid var(--glass-border);
   }
   .week-square.lived {
-    background-color: rgba(100, 160, 220, 0.9);
-    box-shadow:
-      0 0 4px rgba(100, 160, 220, 0.8),
-      0 0 8px rgba(100, 160, 220, 0.4);
-  }
+    background-color: var(--accent);
+      }
   @media (max-width: 600px) {
     .grid-container {
       grid-template-columns: repeat(60, minmax(1px, 1fr));

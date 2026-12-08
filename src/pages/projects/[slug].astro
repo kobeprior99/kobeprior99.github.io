@@ -3,7 +3,7 @@ import "../../css/custom.css";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import { projects } from "../../data/projects.ts";
-import { resolveProjectImage } from "../../utils/images.ts";
+import { resolveProjectImage, resolveResource } from "../../utils/images.ts";
 export function getStaticPaths() {
   return projects.map((project) => ({
     params: { slug: project.slug },
@@ -21,10 +21,10 @@ const { project } = Astro.props;
       <path d="M19 12H5" />
       <path d="M12 19l-7-7 7-7" />
     </svg>
-    Back to Projects
+    Back to projects
   </a>
     <div class="carousel">
-      <button class="carousel-btn prev" id="prev">&#8592;</button>
+      <button class="carousel-btn prev" id="prev" aria-label="Previous image">&#8592;</button>
       <div class="carousel-track-wrapper">
         <div class="carousel-track" id="track">
           {
@@ -44,11 +44,11 @@ const { project } = Astro.props;
           }
         </div>
       </div>
-      <button class="carousel-btn next" id="next">&#8594;</button>
+      <button class="carousel-btn next" id="next" aria-label="Next image">&#8594;</button>
       <div class="carousel-dots" id="dots">
         {
           project.images.map((_, i) => (
-            <span class={`dot ${i === 0 ? "active" : ""}`} data-index={i} />
+            <button type="button" class={`dot ${i === 0 ? "active" : ""}`} data-index={i} aria-label={`Show image ${i + 1}`} />
           ))
         }
       </div>
@@ -73,16 +73,11 @@ const { project } = Astro.props;
       <p>{project.fullDescription}</p>
     {project.resources && project.resources.length > 0 && (
       <div class="project-resources">
-        <h2>Related Presentations & Papers</h2>
+        <h2>Presentations and papers</h2>
         <ul>
           {project.resources.map((res) => (
             <li>
-              <a href={res.url} target="_blank" rel="noopener noreferrer" class={`resource-link resource-${res.type}`}>
-                {res.type === "paper" && <span class="resource-icon">📄</span>}
-                {res.type === "presentation" && <span class="resource-icon">📊</span>}
-                {res.type === "report" && <span class="resource-icon">📋</span>}
-                {res.type === "code" && <span class="resource-icon">💻</span>}
-                {res.type === "other" && <span class="resource-icon">🔗</span>}
+              <a href={resolveResource(res.url)} target="_blank" rel="noopener noreferrer" class={`resource-link resource-${res.type}`}>
                 {res.label}
               </a>
             </li>
@@ -98,7 +93,6 @@ const { project } = Astro.props;
           alt={`3D model of the ${project.title} PCB`}
           camera-controls
           touch-action="pan-y"
-          auto-rotate
           shadow-intensity="1"
           exposure="1"
           class="pcb-viewer"
@@ -231,7 +225,6 @@ const { project } = Astro.props;
   const dots = document.querySelectorAll<HTMLElement>(".dot");
   const total = dots.length;
   let current = 0;
-  let timer: ReturnType<typeof setInterval>;
 
   function goTo(index: number) {
     current = (index + total) % total;
@@ -239,20 +232,11 @@ const { project } = Astro.props;
     dots.forEach((d) => d.classList.remove("active"));
     dots[current].classList.add("active");
   }
-  function startAuto() {
-    timer = setInterval(() => goTo(current + 1), 3500);
-  }
-  function resetAuto() {
-    clearInterval(timer);
-    startAuto();
-  }
-
-  document.getElementById("prev")?.addEventListener("click", () => { goTo(current - 1); resetAuto(); });
-  document.getElementById("next")?.addEventListener("click", () => { goTo(current + 1); resetAuto(); });
+  document.getElementById("prev")?.addEventListener("click", () => { goTo(current - 1); });
+  document.getElementById("next")?.addEventListener("click", () => { goTo(current + 1); });
   dots.forEach((dot) => {
-    dot.addEventListener("click", () => { goTo(Number(dot.dataset.index)); resetAuto(); });
+    dot.addEventListener("click", () => { goTo(Number(dot.dataset.index)); });
   });
-  startAuto();
 
   /* ── Lightbox ── */
   const images = Array.from(
@@ -271,13 +255,11 @@ const { project } = Astro.props;
     updateLightbox();
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
-    clearInterval(timer); // pause carousel autoplay while lightbox is open
   }
 
   function closeLightbox() {
     lightbox.classList.remove("open");
     document.body.style.overflow = "";
-    startAuto(); // resume autoplay
   }
 
   function updateLightbox() {

@@ -14,14 +14,14 @@ import { resolveEducationImage } from "../utils/images.ts";
 const awardGroups = [
   { title: "Fellowships", items: fellowships },
   { title: "Scholarships", items: scholarships },
-  { title: "Academic Awards", items: academicAwards },
+  { title: "Academic awards", items: academicAwards },
 ].filter((group) => group.items.length > 0);
 ---
 
-<Layout title="Education Page">
+<Layout title="Education">
   <section id="Education">
     <div class="education-container">
-      <h2 class="education-title">Education</h2>
+      <h1 class="education-title">Education</h1>
 
       <div class="degrees-grid">
         {
@@ -36,7 +36,7 @@ const awardGroups = [
                       alt={`${d.institution} crest`}
                       width={112}
                       height={112}
-                      loading="lazy"
+                      loading="eager"
                     />
                   )}
                   {(d.imageDark || d.imageLight) && (
@@ -72,7 +72,7 @@ const awardGroups = [
       {
         awardGroups.length > 0 && (
           <>
-            <h3 class="section-title">Honors & Awards</h3>
+            <h3 class="section-title">Honors and awards</h3>
             <div class="awards-grid">
               {awardGroups.map((group) => (
                 <div class="edu-card award-group">
@@ -190,22 +190,6 @@ const awardGroups = [
       </div>
     </div>
   </section>
-
-  <script>
-    const cards = document.querySelectorAll<HTMLElement>(".edu-card");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { root: null, rootMargin: "0px 0px -50px 0px", threshold: 0.1 },
-    );
-    cards.forEach((card) => observer.observe(card));
-  </script>
 </Layout>
 
 <style>
@@ -236,26 +220,8 @@ const awardGroups = [
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 4px 20px var(--shadow);
-    transition:
-      transform 0.2s,
-      box-shadow 0.2s,
-      opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
-      transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    opacity: 0;
-    transform: translateY(40px);
-    will-change: transform, opacity;
-  }
-  .edu-card.reveal {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .edu-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 32px var(--shadow);
-  }
-  .edu-card.reveal:hover {
-    transform: translateY(-4px);
-  }
+    }
+  a.edu-card:hover { border-color: var(--accent); }
 
   /* Degrees */
   .degrees-grid {
@@ -286,8 +252,6 @@ const awardGroups = [
   }
   .degree-dates {
     font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--accent);
     font-weight: 600;
   }
@@ -309,7 +273,7 @@ const awardGroups = [
 
   /* reuse .tag / .project-tags from custom.css for degree details */
 
-  /* Honors & Awards */
+  /* Honors and awards */
   .awards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -320,8 +284,6 @@ const awardGroups = [
   }
   .award-group h4 {
     font-size: 0.95rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     color: var(--accent);
     margin-bottom: 16px;
   }
@@ -371,9 +333,6 @@ const awardGroups = [
     text-decoration: none;
     color: inherit;
   }
-  a.pub-card:hover {
-    transform: translateY(-4px);
-  }
   .pub-image {
     flex-shrink: 0;
     width: 64px;
@@ -401,7 +360,6 @@ const awardGroups = [
     margin: 3px 0 0;
     font-size: 0.8rem;
     color: var(--text-muted);
-    font-style: italic;
   }
   .pub-arrow {
     margin-left: auto;
@@ -422,9 +380,6 @@ const awardGroups = [
     padding: 16px 20px;
     text-decoration: none;
     color: inherit;
-  }
-  a.cert-badge:hover {
-    transform: translateY(-4px);
   }
   .cert-badge img {
     width: 40px;
@@ -448,7 +403,6 @@ const awardGroups = [
 
   .empty-note {
     color: var(--text-muted);
-    font-style: italic;
   }
 
   @media (max-width: 768px) {
