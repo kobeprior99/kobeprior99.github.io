@@ -138,7 +138,7 @@ In communication mode, the array is designed to steer toward a desired signal an
     systems or predicting their outputs overtime. Hankel-based
     system identification and reduced order modeling are potential
     avenues to solve this problem.`,
-    images: ["/projects/Hankel/Logo.png","/projects/Hankel/graph.png","/projects/Hankel/Second_order_estimate.png","/projects/Hankel/real-time.png"],
+    images: ["/projects/Hankel/Logo.png","/projects/Hankel/graph.png","/projects/Hankel/Second_order_estimate.png"],
     tags: ["Control Theory", "MATLAB", "System Identification"],
     category: ["software"],
     resources: [
