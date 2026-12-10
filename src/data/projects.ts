@@ -40,6 +40,11 @@ const allProjects: Project[] = [
           url: "/projects/parray/NRSM_Prior_Rev3.pdf",
           type: "report"
         },
+        {
+          label: "Phased GUI and Phase Controller Firmware Repository",
+          url: "https://github.com/kobeprior99/Gui_Controlled_Phased_Array",
+          type: "code"
+        }
       ],
     model3d: "/models/Parray.glb",
   },
@@ -339,7 +344,22 @@ The backend is a threaded Python HTTP server built only on the standard library,
       }
     ]
   },
-
+  {
+    slug: "patch-designer",
+    title: "Patch Designer",
+    description: "Utilizes design equations in Balanis to create a first pass patch antenna design as a starting point for simulation",
+    fullDescription: "A Python GUI for first-pass design of inset-fed rectangular patch antennas. Given frequency, substrate height, dielectric constant and feed impedance, it returns patch width, length, inset depth and feedline width using the transmission-line model from Balanis. The results are a starting point for full-wave simulation and tuning.",
+    images: ["/projects/patch-designer/banner.png"],
+    tags: ["Antenna Theory", "Patch Antenna", "Python"],
+    category: ["software"],
+    resources: [
+        {
+          label: "GitHub Repo",
+          url: "https://github.com/kobeprior99/patch-designer",
+          type: "code"
+        },
+      ],
+  },
   {
     slug: "Antenna_Demo",
     title: "Antenna Demonstration Module",
@@ -396,7 +416,7 @@ The backend is a threaded Python HTTP server built only on the standard library,
 ];
 const order = [
   "phased-array", "RRA", "Drone-Localization","smart_pick", "Bent_Pipe", "kalman_filter",
-  "low_noise_amplifier", "BPF", "patch-antenna", "1DFDFD", "Antenna_Demo",
+  "low_noise_amplifier", "BPF", "patch-antenna", "1DFDFD", "patch-designer","Antenna_Demo",
   "Hankel",  "IR eavesdropper", "SEED_BOT", "powersupply",
   "Monopoly", "hkn-coin", "Stegonagraphy",
 ];
