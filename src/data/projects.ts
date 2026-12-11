@@ -347,9 +347,9 @@ The backend is a threaded Python HTTP server built only on the standard library,
   {
     slug: "patch-designer",
     title: "Patch Designer",
-    description: "Utilizes design equations in Balanis to create a first pass patch antenna design as a starting point for simulation",
-    fullDescription: "A Python GUI for first-pass design of inset-fed rectangular patch antennas. Given frequency, substrate height, dielectric constant and feed impedance, it returns patch width, length, inset depth and feedline width using the transmission-line model from Balanis. The results are a starting point for full-wave simulation and tuning.",
-    images: ["/projects/patch-designer/banner.png"],
+    description: "Utilizes design equations in Balanis to create a first pass patch antenna design (LP and CP) as a starting point for simulation",
+    fullDescription: "A Python GUI for first-pass design of inset-fed rectangular patch antennas (LP and CP). Given frequency, substrate height, dielectric constant and feed impedance, it returns patch width, length, inset depth and feedline width using the transmission-line model from Balanis. The results are a starting point for full-wave simulation and tuning.",
+    images: ["/projects/patch-designer/banner.png","/projects/patch-designer/cp.png"],
     tags: ["Antenna Theory", "Patch Antenna", "Python"],
     category: ["software"],
     resources: [
