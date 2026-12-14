@@ -18,15 +18,20 @@ const awardGroups = [
 ].filter((group) => group.items.length > 0);
 ---
 
-<Layout title="Education">
-  <section id="Education">
-    <div class="education-container">
-      <h1 class="education-title">Education</h1>
+<Layout title="Education" description="Degrees, honors, publications and certifications of Kobe Prior, electrical engineer.">
+  <section class="wrap page" aria-labelledby="edu-title">
+    <div>
+      <div class="page-head">
+        <h1 class="page-title" id="edu-title">Education</h1>
+        <p class="lede">Electrical engineering at Colorado School of Mines, from the B.S. to a thesis M.S. in antennas and wireless communications.</p>
+      </div>
+
+      <h2 class="visually-hidden">Degrees</h2>
 
       <div class="degrees-grid">
         {
           degrees.map((d) => (
-            <div class="edu-card degree-card">
+            <div class="card degree-card">
               {(d.imageLight || d.imageDark) && (
                 <div class="degree-image">
                   {d.imageLight && (
@@ -57,7 +62,7 @@ const awardGroups = [
                 <p class="degree-institution">{d.institution}</p>
                 {d.gpa && <p class="degree-gpa">GPA: {d.gpa}</p>}
                 {d.details && d.details.length > 0 && (
-                  <div class="project-tags">
+                  <div class="tags">
                     {d.details.map((detail) => (
                       <span class="tag">{detail}</span>
                     ))}
@@ -72,11 +77,11 @@ const awardGroups = [
       {
         awardGroups.length > 0 && (
           <>
-            <h3 class="section-title">Honors and awards</h3>
+            <h2 class="edu-heading">Honors and awards</h2>
             <div class="awards-grid">
               {awardGroups.map((group) => (
-                <div class="edu-card award-group">
-                  <h4>{group.title}</h4>
+                <div class="card award-group">
+                  <h3>{group.title}</h3>
                   <ul>
                     {group.items.map((item) => (
                       <li>
@@ -109,16 +114,16 @@ const awardGroups = [
         )
       }
 
-      <h3 class="section-title">Publications</h3>
+      <h2 class="edu-heading">Publications</h2>
       <div class="publications-list">
         {
           publications.map((p) => {
             const Tag = p.link ? "a" : "div";
             return (
               <Tag
-                class="edu-card pub-card"
+                class="card pub-card"
                 {...(p.link
-                  ? { href: p.link, target: "_blank", rel: "noopener" }
+                  ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
                 {p.image && (
@@ -133,13 +138,13 @@ const awardGroups = [
                   </div>
                 )}
                 <div class="pub-body">
-                  <h4>{p.title}</h4>
+                  <h3>{p.title}</h3>
                   <p class="pub-authors">{p.authors}</p>
                   <p class="pub-venue">
                     {p.venue} · {p.year}
                   </p>
                 </div>
-                {p.link && <span class="pub-arrow">↗</span>}
+                {p.link && <span class="pub-arrow arrow" aria-hidden="true">↗</span>}
               </Tag>
             );
           })
@@ -151,16 +156,16 @@ const awardGroups = [
         }
       </div>
 
-      <h3 class="section-title">Certifications</h3>
+      <h2 class="edu-heading">Certifications</h2>
       <div class="certs-grid">
         {
           certifications.map((c) => {
             const Tag = c.link ? "a" : "div";
             return (
               <Tag
-                class="edu-card cert-badge"
+                class="card cert-badge"
                 {...(c.link
-                  ? { href: c.link, target: "_blank", rel: "noopener" }
+                  ? { href: c.link, target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
                 {c.image && (
@@ -193,40 +198,17 @@ const awardGroups = [
 </Layout>
 
 <style>
-  .education-container {
-    max-width: 1100px;
-    margin: 80px auto;
-    padding: 0 40px;
-  }
-
-  .education-title {
-    font-size: 2rem;
+  .edu-heading {
+    font-size: 1.4rem;
+    font-weight: 500;
     color: var(--text);
-    margin-bottom: 24px;
-    text-align: center;
+    margin: 64px 0 20px;
   }
-
-  .section-title {
-    font-size: 1.3rem;
-    color: var(--text);
-    margin: 56px 0 20px;
-  }
-
-  /* shared card look, matches .project-card */
-  .edu-card {
-    border-radius: 16px;
-    border: 1px solid var(--glass-border);
-    background: var(--glass-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 20px var(--shadow);
-    }
-  a.edu-card:hover { border-color: var(--accent); }
 
   /* Degrees */
   .degrees-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 28px;
   }
   .degree-card {
@@ -240,7 +222,7 @@ const awardGroups = [
     height: 56px;
     border-radius: 10px;
     overflow: hidden;
-    background: var(--blue-tint);
+    background: var(--tint);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -251,7 +233,8 @@ const awardGroups = [
     object-fit: contain;
   }
   .degree-dates {
-    font-size: 0.78rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
     color: var(--accent);
     font-weight: 600;
   }
@@ -262,16 +245,17 @@ const awardGroups = [
   }
   .degree-institution {
     margin: 0;
-    color: var(--text-muted);
+    color: var(--muted);
     font-size: 0.9rem;
   }
   .degree-gpa {
     margin: 0.35rem 0 0;
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
-  /* reuse .tag / .project-tags from custom.css for degree details */
+  /* .tag / .tags come from custom.css */
+  .degree-body .tags { margin-top: 10px; }
 
   /* Honors and awards */
   .awards-grid {
@@ -282,7 +266,7 @@ const awardGroups = [
   .award-group {
     padding: 24px;
   }
-  .award-group h4 {
+  .award-group h3 {
     font-size: 0.95rem;
     color: var(--accent);
     margin-bottom: 16px;
@@ -316,7 +300,7 @@ const awardGroups = [
   }
   .award-meta {
     font-size: 0.78rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   /* Publications */
@@ -339,14 +323,14 @@ const awardGroups = [
     height: 84px;
     border-radius: 8px;
     overflow: hidden;
-    background: var(--blue-tint);
+    background: var(--tint);
   }
   .pub-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .pub-body h4 {
+  .pub-body h3 {
     font-size: 1rem;
     color: var(--text);
     margin: 0 0 4px;
@@ -354,16 +338,16 @@ const awardGroups = [
   .pub-authors {
     margin: 0;
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
   .pub-venue {
     margin: 3px 0 0;
     font-size: 0.8rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
   .pub-arrow {
     margin-left: auto;
-    color: var(--text-muted);
+    color: var(--muted);
     font-size: 1.1rem;
   }
 
@@ -398,18 +382,14 @@ const awardGroups = [
   }
   .cert-meta {
     font-size: 0.78rem;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   .empty-note {
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   @media (max-width: 768px) {
-    .education-container {
-      padding: 0 20px;
-      margin: 40px auto;
-    }
     .degrees-grid,
     .awards-grid,
     .certs-grid {

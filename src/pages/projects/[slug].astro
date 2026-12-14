@@ -1,5 +1,4 @@
 ---
-import "../../css/custom.css";
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import { projects } from "../../data/projects.ts";
@@ -11,83 +10,88 @@ export function getStaticPaths() {
   }));
 }
 const { project } = Astro.props;
+const images = project.images.map(resolveProjectImage);
+const many = images.length > 1;
+const typeLabel: Record<string, string> = {
+  paper: "Paper", presentation: "Slides", report: "Report", code: "Code", other: "Link",
+};
 ---
-<Layout title={project.title}>
-  <div class="project-detail">
-  <a href="/projects" class="read-more back-link">
-    <svg class="back-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
-         stroke="currentColor" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
-      <path d="M19 12H5" />
-      <path d="M12 19l-7-7 7-7" />
-    </svg>
-    Back to projects
-  </a>
-    <div class="carousel">
-      <button class="carousel-btn prev" id="prev" aria-label="Previous image">&#8592;</button>
-      <div class="carousel-track-wrapper">
-        <div class="carousel-track" id="track">
-          {
-            project.images.map((img, i) => (
-              <div class="carousel-slide">
+
+<Layout title={project.title} description={project.description}>
+  <article class="wrap page project-detail">
+    <a href="/projects" class="back-link">
+      <span class="arrow" aria-hidden="true">←</span> All projects
+    </a>
+
+    <header class="detail-head">
+      <h1>{project.title}</h1>
+      <ul class="tags" aria-label="Topics">
+        {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+      </ul>
+    </header>
+
+    <section class="gallery" aria-roledescription="carousel" aria-label={`${project.title} images`}>
+      <div class="gallery-stage" tabindex={many ? 0 : undefined}>
+        <div class="gallery-track" id="track">
+          {images.map((img, i) => (
+            <button type="button" class="gallery-slide" data-index={i} aria-label={`Enlarge image ${i + 1} of ${images.length}`} aria-hidden={i === 0 ? undefined : "true"} tabindex={i === 0 ? undefined : -1}>
               <Image
-                src={resolveProjectImage(img)}
-                alt={`${project.title} image ${i + 1}`}
-                class="carousel-img"
-                data-index={i}
+                src={img}
+                alt={`${project.title}, image ${i + 1}`}
                 width={1600}
                 loading={i === 0 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : undefined}
                 decoding="async"
               />
-              </div>
-            ))
-          }
+            </button>
+          ))}
         </div>
+        {many && (
+          <>
+            <button type="button" class="gallery-btn prev" aria-label="Previous image">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+            </button>
+            <button type="button" class="gallery-btn next" aria-label="Next image">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </button>
+          </>
+        )}
       </div>
-      <button class="carousel-btn next" id="next" aria-label="Next image">&#8594;</button>
-      <div class="carousel-dots" id="dots">
-        {
-          project.images.map((_, i) => (
-            <button type="button" class={`dot ${i === 0 ? "active" : ""}`} data-index={i} aria-label={`Show image ${i + 1}`} />
-          ))
-        }
-      </div>
-    </div>
+      {many && (
+        <ul class="gallery-thumbs" role="list">
+          {images.map((img, i) => (
+            <li>
+              <button type="button" data-index={i} aria-label={`Show image ${i + 1}`} aria-current={i === 0 ? "true" : "false"}>
+                <Image src={img} alt="" width={160} loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Image viewer">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">&#8592;</button>
-      <div class="lightbox-img-wrapper">
-        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
-      </div>
-      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">&#8594;</button>
-      <div class="lightbox-counter" id="lightbox-counter"></div>
-    </div>
+    <p class="detail-body">{project.fullDescription}</p>
 
-    <div class="detail-content">
-      <h1>{project.title}</h1>
-      <div class="project-tags">
-        {project.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
-      <p>{project.fullDescription}</p>
     {project.resources && project.resources.length > 0 && (
-      <div class="project-resources">
-        <h2>Presentations and papers</h2>
-        <ul>
+      <section class="detail-block" aria-labelledby="res-title">
+        <h2 id="res-title">Presentations, papers and code</h2>
+        <ul class="resource-list">
           {project.resources.map((res) => (
             <li>
-              <a href={resolveResource(res.url)} target="_blank" rel="noopener noreferrer" class={`resource-link resource-${res.type}`}>
-                {res.label}
+              <a href={resolveResource(res.url)} target="_blank" rel="noopener noreferrer" class="resource-link">
+                <span class="resource-type">{typeLabel[res.type] ?? "Link"}</span>
+                <span class="resource-label">{res.label}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
               </a>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
     )}
 
     {project.model3d && (
-      <div class="project-model">
+      <section class="detail-block" aria-labelledby="model-title">
+        <h2 id="model-title">3D board model</h2>
         <model-viewer
           src={project.model3d}
           alt={`3D model of the ${project.title} PCB`}
@@ -97,10 +101,23 @@ const { project } = Astro.props;
           exposure="1"
           class="pcb-viewer"
         />
-      </div>
+      </section>
     )}
-    </div>
-  </div>
+  </article>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Close viewer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    {many && (
+      <>
+        <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous image">←</button>
+        <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next image">→</button>
+        <p class="lb-counter" id="lb-counter" aria-live="polite"></p>
+      </>
+    )}
+  </dialog>
 </Layout>
 
 {project.model3d && (
@@ -108,195 +125,121 @@ const { project } = Astro.props;
 )}
 
 <style>
-  /* Carousel image cursor hint */
-  .carousel-img {
-    cursor: zoom-in;
-  }
-
-  /* Lightbox overlay */
   .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: rgba(0, 0, 0, 0.92);
-    backdrop-filter: blur(6px);
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1.5rem;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 56px 72px;
+    border: 0;
+    background: transparent;
+    overscroll-behavior: contain;
   }
-  .lightbox.open {
-    display: flex;
-  }
-
-  .lightbox-img-wrapper {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    max-width: calc(100vw - 160px);
-    max-height: calc(100vh - 80px);
-  }
-
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: rgba(4, 10, 18, .92); backdrop-filter: blur(6px); }
   .lightbox-img {
     max-width: 100%;
-    max-height: calc(100vh - 80px);
+    max-height: 100%;
     object-fit: contain;
     border-radius: 6px;
-    box-shadow: 0 8px 48px rgba(0, 0, 0, 0.6);
     user-select: none;
   }
-
-  .lightbox-close {
+  .lb-btn {
     position: fixed;
-    top: 1.25rem;
-    right: 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    font-size: 1.75rem;
-    line-height: 1;
-    width: 2.5rem;
-    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-    z-index: 1001;
-  }
-  .lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.22);
-  }
-
-  .lightbox-nav {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(255, 255, 255, .1);
     color: #fff;
-    font-size: 1.5rem;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
+    font-size: 1.3rem;
     cursor: pointer;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
+    transition: background-color .2s;
   }
-  .lightbox-nav:hover {
-    background: rgba(255, 255, 255, 0.22);
-  }
-  /* Hide nav arrows when only one image */
-  .lightbox-nav.hidden {
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .lightbox-counter {
+  .lb-btn:hover { background: rgba(255, 255, 255, .22); }
+  .lb-close { top: 16px; right: 16px; }
+  .lb-prev { left: 16px; top: 50%; margin-top: -24px; }
+  .lb-next { right: 16px; top: 50%; margin-top: -24px; }
+  .lb-counter {
     position: fixed;
-    bottom: 1.25rem;
+    bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, .7);
+    font-family: var(--mono);
+    font-size: .8rem;
   }
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    width: fit-content;
-  }
-  .back-link .back-arrow {
-    transition: transform 0.2s ease;
-  }
-  .back-link:hover .back-arrow {
-    transform: translateX(-3px);
+  @media (max-width: 560px) {
+    .lightbox { padding: 64px 12px; }
+    .lb-prev, .lb-next { top: auto; bottom: 8px; margin: 0; }
   }
 </style>
 
 <script>
-  /* ── Carousel ── */
   const track = document.getElementById("track") as HTMLElement;
-  const dots = document.querySelectorAll<HTMLElement>(".dot");
-  const total = dots.length;
+  const stage = track.parentElement as HTMLElement;
+  const slides = Array.from(track.querySelectorAll<HTMLButtonElement>(".gallery-slide"));
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>(".gallery-thumbs button"));
+  const total = slides.length;
   let current = 0;
 
   function goTo(index: number) {
     current = (index + total) % total;
     track.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d) => d.classList.remove("active"));
-    dots[current].classList.add("active");
+    slides.forEach((s, i) => {
+      const on = i === current;
+      if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      s.tabIndex = on ? 0 : -1;
+    });
+    thumbs.forEach((t, i) => t.setAttribute("aria-current", String(i === current)));
+    thumbs[current]?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
-  document.getElementById("prev")?.addEventListener("click", () => { goTo(current - 1); });
-  document.getElementById("next")?.addEventListener("click", () => { goTo(current + 1); });
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => { goTo(Number(dot.dataset.index)); });
+
+  document.querySelector(".gallery-btn.prev")?.addEventListener("click", () => goTo(current - 1));
+  document.querySelector(".gallery-btn.next")?.addEventListener("click", () => goTo(current + 1));
+  thumbs.forEach((t) => t.addEventListener("click", () => goTo(Number(t.dataset.index))));
+
+  if (total > 1) {
+    stage.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+    });
+    // swipe
+    let startX = 0, swiping = false;
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") { startX = e.clientX; swiping = true; } });
+    stage.addEventListener("pointerup", (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+    });
+  }
+
+  /* lightbox */
+  const lightbox = document.getElementById("lightbox") as HTMLDialogElement;
+  const lbImg = document.getElementById("lightbox-img") as HTMLImageElement;
+  const lbCounter = document.getElementById("lb-counter");
+  const imgs = slides.map((s) => s.querySelector("img")!);
+  let lbCurrent = 0;
+
+  function showLb(index: number) {
+    lbCurrent = (index + total) % total;
+    lbImg.src = imgs[lbCurrent].currentSrc || imgs[lbCurrent].src;
+    lbImg.alt = imgs[lbCurrent].alt;
+    if (lbCounter) lbCounter.textContent = `${lbCurrent + 1} / ${total}`;
+  }
+
+  slides.forEach((s, i) => s.addEventListener("click", () => { showLb(i); lightbox.showModal(); }));
+  document.getElementById("lb-close")!.addEventListener("click", () => lightbox.close());
+  document.getElementById("lb-prev")?.addEventListener("click", () => showLb(lbCurrent - 1));
+  document.getElementById("lb-next")?.addEventListener("click", () => showLb(lbCurrent + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showLb(lbCurrent - 1);
+    if (e.key === "ArrowRight") showLb(lbCurrent + 1);
   });
-
-  /* ── Lightbox ── */
-  const images = Array.from(
-    document.querySelectorAll<HTMLImageElement>(".carousel-img")
-  );
-  const lightbox   = document.getElementById("lightbox")!;
-  const lbImg      = document.getElementById("lightbox-img") as HTMLImageElement;
-  const lbCounter  = document.getElementById("lightbox-counter")!;
-  const lbClose    = document.getElementById("lightbox-close")!;
-  const lbPrev     = document.getElementById("lightbox-prev")!;
-  const lbNext     = document.getElementById("lightbox-next")!;
-  let lbCurrent    = 0;
-
-  function openLightbox(index: number) {
-    lbCurrent = index;
-    updateLightbox();
-    lightbox.classList.add("open");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    document.body.style.overflow = "";
-  }
-
-  function updateLightbox() {
-    const img = images[lbCurrent];
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbCounter.textContent = `${lbCurrent + 1} / ${images.length}`;
-    const singleImage = images.length <= 1;
-    lbPrev.classList.toggle("hidden", singleImage);
-    lbNext.classList.toggle("hidden", singleImage);
-  }
-
-  function lbGoTo(index: number) {
-    lbCurrent = (index + images.length) % images.length;
-    updateLightbox();
-  }
-
-  // Open on image click
-  images.forEach((img, i) => {
-    img.addEventListener("click", () => openLightbox(i));
-  });
-
-  // Controls
-  lbClose.addEventListener("click", closeLightbox);
-  lbPrev.addEventListener("click", () => lbGoTo(lbCurrent - 1));
-  lbNext.addEventListener("click", () => lbGoTo(lbCurrent + 1));
-
-  // Close on backdrop click (not on image)
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  // Keyboard navigation
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox.classList.contains("open")) return;
-    if (e.key === "Escape")      closeLightbox();
-    if (e.key === "ArrowLeft")   lbGoTo(lbCurrent - 1);
-    if (e.key === "ArrowRight")  lbGoTo(lbCurrent + 1);
-  });
+  lightbox.addEventListener("close", () => { goTo(lbCurrent); slides[lbCurrent].focus(); });
 </script>

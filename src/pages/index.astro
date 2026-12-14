@@ -4,19 +4,12 @@ import Portrait from "../components/Portrait.astro";
 import Bio from "../components/Bio.astro";
 import Timeline from "../components/Timeline.astro";
 import WeeksGrid from "../components/WeeksGrid.astro";
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<!-- note that index will be the about page -->
 <Layout title="About">
-  <section id="about">
-    <div class="about-grid">
-      <div class="about-image">
-        <Portrait />
-      </div>
-      <Bio />
-    </div>
+  <section class="hero wrap" aria-labelledby="hero-name">
+    <Portrait />
+    <Bio />
   </section>
   <WeeksGrid />
   <Timeline />

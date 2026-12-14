@@ -1,59 +1,67 @@
 ---
-const birthDate = new Date(2003, 11, 14); // Nov 14, 2003
+// Birth date: month is zero-based, so (2003, 11, 14) is 14 December 2003.
+const BIRTH = [2003, 11, 14] as const;
 const totalYears = 90;
-const weeksPerYear = 52;
-const totalWeeks = totalYears * weeksPerYear;
-const now = new Date();
+const totalWeeks = totalYears * 52;
 const msPerWeek = 1000 * 60 * 60 * 24 * 7;
-const weeksLived = Math.floor((now.getTime() - birthDate.getTime()) / msPerWeek);
+const weeksLived = Math.floor((Date.now() - new Date(...BIRTH).getTime()) / msPerWeek);
+const fmt = new Intl.NumberFormat("en-US");
 ---
-<section id="weeks-grid">
-  <h2 class="section-header">My life in weeks</h2>
-  <p class="weeks-subtitle">
-    {weeksLived.toLocaleString()} weeks lived out of {totalWeeks.toLocaleString()} ({totalYears} years)
-  </p>
-  <div class="grid-container" aria-hidden="true">
-    {Array.from({ length: totalWeeks }).map((_, i) => (
-      <div class={`week-square ${i < weeksLived ? "lived" : "future"}`}></div>
+
+<section class="section wrap weeks" aria-labelledby="weeks-title" data-birth={BIRTH.join("-")} data-total={totalWeeks}>
+  <div class="page-head">
+    <h2 class="section-title" id="weeks-title">My life in weeks</h2>
+    <p class="lede">
+      <span data-weeks-lived>{fmt.format(weeksLived)}</span> weeks lived out of {fmt.format(totalWeeks)},
+      one square for every week of a {totalYears}-year life.
+    </p>
+  </div>
+  <div class="weeks-grid" aria-hidden="true">
+    {Array.from({ length: totalWeeks }, (_, i) => (
+      <i class={i < weeksLived ? "on" : i === weeksLived ? "now" : undefined} />
     ))}
   </div>
 </section>
+
 <style>
-  #weeks-grid {
-    padding: 3rem 1rem;
-    text-align: center;
-  }
-  .section-header {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-    color: var(--text);
-  }
-  .weeks-subtitle {
-    color: var(--text-muted);
-    margin-bottom: 2rem;
-    font-size: 0.95rem;
-  }
-  .grid-container {
+  .weeks-grid {
     display: grid;
-    grid-template-columns: repeat(120, minmax(1px, 1fr));
-    gap: 1px;
-    max-width: 1400px;
-    margin: 0 auto;
+    grid-template-columns: repeat(120, 1fr);
+    gap: 2px;
   }
-  .week-square {
-    width: 100%;
-    aspect-ratio: 1 / 1;
+  .weeks-grid i {
+    aspect-ratio: 1;
+    border-radius: 1px;
+    background: var(--week-empty);
   }
-  .week-square.future {
-    background-color: var(--glass-bg);
-    border: 1px solid var(--glass-border);
+  .weeks-grid i.on { background: var(--accent); }
+  .weeks-grid i.now {
+    background: var(--accent);
+    outline: 1px solid var(--accent);
+    outline-offset: 1px;
   }
-  .week-square.lived {
-    background-color: var(--accent);
-      }
+  @media (prefers-reduced-motion: no-preference) {
+    .weeks-grid i.now { animation: now-pulse 1.6s ease-in-out 1s 3; }
+  }
+  @keyframes now-pulse {
+    50% { opacity: .35; }
+  }
   @media (max-width: 600px) {
-    .grid-container {
-      grid-template-columns: repeat(60, minmax(1px, 1fr));
-    }
+    .weeks-grid { grid-template-columns: repeat(60, 1fr); gap: 1px; }
   }
 </style>
+
+<script>
+  // The page is built ahead of time; bring the count up to today on load.
+  const section = document.querySelector<HTMLElement>(".weeks");
+  if (section) {
+    const [y, m, d] = section.dataset.birth!.split("-").map(Number);
+    const lived = Math.floor((Date.now() - new Date(y, m, d).getTime()) / (1000 * 60 * 60 * 24 * 7));
+    const squares = section.querySelectorAll(".weeks-grid i");
+    squares.forEach((sq, i) => {
+      sq.className = i < lived ? "on" : i === lived ? "now" : "";
+    });
+    const label = section.querySelector("[data-weeks-lived]");
+    if (label) label.textContent = new Intl.NumberFormat("en-US").format(lived);
+  }
+</script>

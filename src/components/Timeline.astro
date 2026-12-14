@@ -1,55 +1,51 @@
 ---
-// src/components/Timeline.astro
-
 import { timeline } from "../data/timeline.ts";
 ---
 
-<section class="tl-section">
-    <h2 class="tl-heading">My journey</h2>
+<section class="section wrap tl-section" aria-labelledby="tl-title">
+    <div class="tl-head">
+        <h2 class="section-title" id="tl-title">My journey</h2>
+        <p class="lede">
+            From high school in Bayfield to RF research at Mines, internships in signal processing and an
+            engineering role at Anduril.
+        </p>
+    </div>
+
     <div class="tl-line-wrap">
-        <div class="tl-spine">
-            <div class="tl-spine-fill"></div>
-        </div>
-        {
-            timeline.map((item) => (
-                <div class="tl-item">
-                    <div class="tl-dot" />
-                    <p class="tl-year">{item.year}</p>
-                    <div class="tl-card">
-                        <p class="tl-role">{item.role}</p>
+        <div class="tl-spine" aria-hidden="true"><div class="tl-spine-fill"></div></div>
+        <ol class="tl-list">
+            {timeline.map((item) => (
+                <li class="tl-item">
+                    <span class="tl-dot" aria-hidden="true" />
+                    <p class="tl-year eyebrow">{item.year}</p>
+                    <article class="tl-card">
+                        <h3 class="tl-role">{item.role}</h3>
                         <p class="tl-org">{item.org}</p>
                         <p class="tl-desc">{item.desc}</p>
-                        <div class="tl-tags">
-                            {item.tags.map((t) => (
-                                <span class="tag">{t}</span>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            ))
-        }
+                        <ul class="tags" aria-label="Highlights">
+                            {item.tags.map((t) => <li class="tag">{t}</li>)}
+                        </ul>
+                    </article>
+                </li>
+            ))}
+        </ol>
     </div>
 </section>
 
-
 <style>
     .tl-section {
-        max-width: 700px;
-        margin: 60px auto;
-        padding: 0 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+    }
+    .tl-head {
+        position: sticky;
+        top: calc(var(--header-h) + 32px);
     }
 
-    .tl-heading {
-        font-size: 2rem;
-        color: var(--text);
-        margin-bottom: 2.5rem;
-        text-align: center;
-    }
-
-    .tl-line-wrap {
-        position: relative;
-        padding-left: 32px;
-    }
+    .tl-line-wrap { position: relative; padding-left: 32px; }
+    .tl-list { list-style: none; }
 
     .tl-spine {
         position: absolute;
@@ -57,130 +53,85 @@ import { timeline } from "../data/timeline.ts";
         top: 0;
         bottom: 0;
         width: 2px;
-        background: var(--glass-border);
+        background: var(--line);
     }
-
     .tl-spine-fill {
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
+        inset: 0 0 auto 0;
         height: var(--spine-progress, 0%);
         background: var(--accent);
-        
     }
 
-    .tl-item {
-        position: relative;
-        margin-bottom: 2.5rem;
-            }
+    .tl-item { position: relative; }
+    .tl-item + .tl-item { margin-top: 32px; }
 
-    
     .tl-dot {
         position: absolute;
         left: -27px;
-        top: 4px;
+        top: 3px;
         width: 12px;
         height: 12px;
         border-radius: 50%;
         background: var(--bg);
-        border: 2px solid var(--glass-border);
-        transition:
-            border-color 0.3s,
-            background 0.3s;
+        border: 2px solid var(--line-strong);
+        transition: border-color .3s, background-color .3s;
     }
+    .tl-item.visible .tl-dot { border-color: var(--accent); background: var(--tint); }
 
-    .tl-item.visible .tl-dot {
-        border-color: var(--accent);
-        background: var(--blue-tint);
-    }
-
-    .tl-year {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        letter-spacing: 0.05em;
-        margin-bottom: 6px;
-    }
+    .tl-year { margin-bottom: 8px; }
 
     .tl-card {
-        background: var(--glass-bg);
-        border: 1px solid var(--glass-border);
+        background: var(--surface);
+        border: 1px solid var(--line);
         border-radius: 12px;
-        padding: 16px 20px;
-        transition: border-color 0.2s;
+        padding: 18px 20px;
+        transition: border-color .2s;
     }
+    .tl-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
 
-    .tl-card:hover {
-        border-color: var(--accent);
-    }
+    .tl-role { font-size: 1.02rem; }
+    .tl-org { margin-top: 2px; font-size: 0.875rem; color: var(--muted); }
+    .tl-desc { margin-top: 10px; font-size: 0.9rem; line-height: 1.65; }
+    .tl-card .tags { margin-top: 12px; }
 
-    .tl-role {
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--text);
-        margin: 0 0 4px;
-    }
-
-    .tl-org {
-        font-size: 0.875rem;
-        color: var(--text-muted);
-        margin: 0 0 10px;
-    }
-
-    .tl-desc {
-        font-size: 0.875rem;
-        color: var(--text);
-        line-height: 1.6;
-        margin: 0;
-    }
-
-    .tl-tags {
-        margin-top: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    @media (max-width: 480px) {
-        .tl-section {
-            padding: 0 16px;
-        }
+    @media (max-width: 820px) {
+        .tl-section { grid-template-columns: 1fr; gap: 28px; }
+        .tl-head { position: static; }
     }
 </style>
 
 <script>
     const items = document.querySelectorAll(".tl-item");
     const obs = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((e) => {
-        if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            const index = Array.from(items).indexOf(e.target as HTMLElement);
-            window.dispatchEvent(new CustomEvent('timeline-item', { detail: { index } }));
-        } else {
-            e.target.classList.remove("visible");
-        }
-        });
-    },
-    { threshold: 0.15 },
+        (entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add("visible");
+                    const index = Array.from(items).indexOf(e.target as HTMLElement);
+                    window.dispatchEvent(new CustomEvent("timeline-item", { detail: { index } }));
+                } else {
+                    e.target.classList.remove("visible");
+                }
+            });
+        },
+        { threshold: 0.15 },
     );
     items.forEach((el) => obs.observe(el));
 
+    // Spine fill follows the reading position.
     const spine = document.querySelector<HTMLElement>(".tl-spine-fill");
     const lineWrap = document.querySelector<HTMLElement>(".tl-line-wrap");
+    let queued = false;
 
-function updateSpine() {
-    if (!spine || !lineWrap) return;
-    const wrapRect = lineWrap.getBoundingClientRect();
-    const windowH = window.innerHeight;
-    const scrolled = windowH * 0.6 - wrapRect.top;
-    const total = wrapRect.height;
-    const progress = Math.min(Math.max(scrolled / total, 0), 1);
-    spine.style.height = `${progress * 100}%`;
-}
-
-  window.addEventListener("scroll", updateSpine, { passive: true });
-  updateSpine();   // Spine glow scroll tracker
-
+    function updateSpine() {
+        queued = false;
+        if (!spine || !lineWrap) return;
+        const rect = lineWrap.getBoundingClientRect();
+        const progress = Math.min(Math.max((innerHeight * 0.6 - rect.top) / rect.height, 0), 1);
+        spine.style.height = `${progress * 100}%`;
+    }
+    addEventListener("scroll", () => {
+        if (!queued) { queued = true; requestAnimationFrame(updateSpine); }
+    }, { passive: true });
+    updateSpine();
 </script>

@@ -6,10 +6,13 @@ import headshot from "../assets/Headshot.jpg";
 <div class="portrait">
   <Image
     src={headshot}
-    alt="Kobe Prior"
+    alt="Portrait of Kobe Prior"
     width={500}
     height={500}
+    widths={[240, 380, 500, 760]}
+    sizes="(max-width: 820px) 220px, 380px"
     loading="eager"
+    fetchpriority="high"
     quality={85}
     class="portrait-img"
   />
@@ -17,11 +20,20 @@ import headshot from "../assets/Headshot.jpg";
 
 <style>
 .portrait {
-    width: min(100%, 360px);
+    position: relative;
+    width: min(100%, 380px);
     aspect-ratio: 1;
     margin: 0 auto;
 }
-
+/* a thin ring in the accent colour, offset from the photo */
+.portrait::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    pointer-events: none;
+}
 .portrait :global(.portrait-img) {
     display: block;
     width: 100%;
@@ -30,10 +42,7 @@ import headshot from "../assets/Headshot.jpg";
     object-fit: cover;
     object-position: center 20%;
 }
-
-@media (max-width: 768px) {
-    .portrait {
-        width: min(100%, 240px); /* replaces the old 220px cap */
-    }
+@media (max-width: 820px) {
+    .portrait { width: min(100% - 20px, 220px); margin: 10px 0 0 10px; }
 }
 </style>
