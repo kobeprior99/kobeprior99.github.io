@@ -144,7 +144,7 @@ In communication mode, the array is designed to steer toward a desired signal an
     resources: [
         {
           label: "Presentation: Exploring the Efficacy of Real-Time Hankel-Based System Identificaiton and Reduced-Order Modeling of Variable Passive Electronic Networks",
-          url: "/projects/Hankel/Final_Presentation.pdf",
+          url: "/projects/Hankel/Video_Presentation.pdf",
           type: "presentation"
         }
       ],
