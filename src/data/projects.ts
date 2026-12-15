@@ -143,6 +143,11 @@ In communication mode, the array is designed to steer toward a desired signal an
           label: "Final Report",
           url: "/projects/Hankel/Final_Project_515__Rolled_Hankels.pdf",
           type: "report"
+        },
+        {
+          label: "GitHub Repository",
+          url: "https://github.com/kobeprior99/Rolled_Hankels",
+          type: "report"
         }
       ]
   },
