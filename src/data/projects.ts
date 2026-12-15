@@ -129,16 +129,8 @@ In communication mode, the array is designed to steer toward a desired signal an
     slug: "Hankel",
     title: "Hankel Method for System Identification",
     description: "In an exploratory effort Team Rolled Hankels worked on system identification using Eigensystem Realization Algorithm (ERA) which organizes a systems impulse response into a Hankel matrix to extract Markov parameters and characterize the system experimentally. As an extension the team explored how this method could be applied to measure changes in a system overtime while a known harmonic input was applied at the input",
-    fullDescription: `Several real world systems behave similarly to RLC-equivalent circuits. Electromechanical systems or piezoelectric
-    systems act in a way that the resistance inductance and the
-    capacitance change based on external factors. Applications extend
-    to tunable radio frequency (RF) filters, adaptive matching net-
-    works, or even battery equivalent circuits. Characterizing how
-    inputs are transformed into outputs is essential to controlling
-    systems or predicting their outputs overtime. Hankel-based
-    system identification and reduced order modeling are potential
-    avenues to solve this problem.`,
-    images: ["/projects/Hankel/Logo.png","/projects/Hankel/graph.png","/projects/Hankel/Second_order_estimate.png"],
+    fullDescription: "Several real world systems behave similarly to RLC-equivalent circuits. Electromechanical systems or piezoelectric systems act in a way that the resistance, inductance, and capacitance change based on external factors. Applications extend to tunable radio frequency (RF) filters, adaptive matching networks, or even battery equivalent circuits. Characterizing how inputs are transformed into outputs is essential to controlling systems or predicting their outputs over time. Hankel-based system identification and reduced order modeling are potential avenues to solve this problem.",
+    images: ["/projects/Hankel/Logo.png","/projects/Hankel/graph.png","/projects/Hankel/Second_order_estimate.png", "/projects/Hankel/Block_Diagram.png","/projects/Hankel/MPC_OKID_Reference_Tracking.png","/projects/Hankel/MPC_OKID_Error.png"],
     tags: ["Control Theory", "MATLAB", "System Identification"],
     category: ["software"],
     resources: [
@@ -146,8 +138,13 @@ In communication mode, the array is designed to steer toward a desired signal an
           label: "Presentation: Exploring the Efficacy of Real-Time Hankel-Based System Identificaiton and Reduced-Order Modeling of Variable Passive Electronic Networks",
           url: "/projects/Hankel/Video_Presentation.pdf",
           type: "presentation"
+        }, 
+        {
+          label: "Final Report",
+          url: "/projects/Hankel/Final_Project_515__Rolled_Hankels.pdf",
+          type: "report"
         }
-      ],
+      ]
   },
   {
     slug: "1DFDFD",
