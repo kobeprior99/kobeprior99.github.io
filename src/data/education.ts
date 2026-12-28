@@ -60,6 +60,7 @@ export const degrees: Degree[] = [
 
 export const fellowships: Award[] = [
   // { name: "...", org: "...", year: "...", image: "/images/education/awards/..." },
+  { name: "Teaching Assistant Fellowship", org: "Colorado School of Mines", year: "Spring 2027" },
   { name: "Mines Undergraduate Research Fellowship (MURF)", org: "Colorado School of Mines", year: "2025-2026" },
   { name: "First-Year Innovation and Research Scholar Training (FIRST)", org: "Colorado School of Mines", year: "2022-2023" },
 ];
