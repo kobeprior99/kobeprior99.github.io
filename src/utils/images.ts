@@ -38,7 +38,8 @@ export function resolveEducationImage(publicPath: string): ImageMetadata {
   return resolve(educationImages, publicPath);
 }
 
-// PDFs in src/assets are only published if imported, so map each path to its built URL.
+// Every PDF under src/assets/projects is published, even if no project links to it.
+// Keep drafts and unused files in src/assets/unpublished instead.
 const projectFiles = import.meta.glob<string>("/src/assets/projects/**/*.pdf", {
   eager: true,
   query: "?url",

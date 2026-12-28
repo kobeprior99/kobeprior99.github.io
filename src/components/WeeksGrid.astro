@@ -1,6 +1,6 @@
 ---
-// Birth date: month is zero-based, so (2003, 11, 14) is 14 December 2003.
-const BIRTH = [2003, 11, 14] as const;
+// Approximate on purpose: this value is visible in the page source. Month is zero-based.
+const BIRTH = [2003, 11, 1] as const;
 const totalYears = 90;
 const totalWeeks = totalYears * 52;
 const msPerWeek = 1000 * 60 * 60 * 24 * 7;
