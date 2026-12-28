@@ -31,7 +31,7 @@ const awardGroups = [
       <div class="degrees-grid">
         {
           degrees.map((d) => (
-            <div class="card degree-card">
+            <div class="degree-card">
               {(d.imageLight || d.imageDark) && (
                 <div class="degree-image">
                   {d.imageLight && (
@@ -74,13 +74,55 @@ const awardGroups = [
         }
       </div>
 
+      <h2 class="edu-heading">Publications</h2>
+      <div class="publications-list">
+        {
+          publications.map((p) => {
+            const Tag = p.link ? "a" : "div";
+            return (
+              <Tag
+                class="card pub-card"
+                {...(p.link
+                  ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {p.image && (
+                  <div class="pub-image">
+                    <Image
+                      src={resolveEducationImage(p.image)}
+                      alt={`${p.title} thumbnail`}
+                      width={128}
+                      height={168}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div class="pub-body">
+                  <h3>{p.title}</h3>
+                  <p class="pub-authors">{p.authors.split(/(Kobe Prior)/).map((part) => part === "Kobe Prior" ? <strong>{part}</strong> : part)}</p>
+                  <p class="pub-venue">
+                    {p.venue} · {p.year}
+                  </p>
+                </div>
+                {p.link && <span class="pub-arrow arrow" aria-hidden="true">↗</span>}
+              </Tag>
+            );
+          })
+        }
+        {
+          publications.length === 0 && (
+            <p class="empty-note">Publications coming soon.</p>
+          )
+        }
+      </div>
+
       {
         awardGroups.length > 0 && (
           <>
             <h2 class="edu-heading">Honors and awards</h2>
             <div class="awards-grid">
               {awardGroups.map((group) => (
-                <div class="card award-group">
+                <div class="award-group">
                   <h3>{group.title}</h3>
                   <ul>
                     {group.items.map((item) => (
@@ -114,48 +156,6 @@ const awardGroups = [
         )
       }
 
-      <h2 class="edu-heading">Publications</h2>
-      <div class="publications-list">
-        {
-          publications.map((p) => {
-            const Tag = p.link ? "a" : "div";
-            return (
-              <Tag
-                class="card pub-card"
-                {...(p.link
-                  ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {p.image && (
-                  <div class="pub-image">
-                    <Image
-                      src={resolveEducationImage(p.image)}
-                      alt={`${p.title} thumbnail`}
-                      width={128}
-                      height={168}
-                      loading="lazy"
-                    />
-                  </div>
-                )}
-                <div class="pub-body">
-                  <h3>{p.title}</h3>
-                  <p class="pub-authors">{p.authors}</p>
-                  <p class="pub-venue">
-                    {p.venue} · {p.year}
-                  </p>
-                </div>
-                {p.link && <span class="pub-arrow arrow" aria-hidden="true">↗</span>}
-              </Tag>
-            );
-          })
-        }
-        {
-          publications.length === 0 && (
-            <p class="empty-note">Publications coming soon.</p>
-          )
-        }
-      </div>
-
       <h2 class="edu-heading">Certifications</h2>
       <div class="certs-grid">
         {
@@ -163,7 +163,7 @@ const awardGroups = [
             const Tag = c.link ? "a" : "div";
             return (
               <Tag
-                class="card cert-badge"
+                class="cert-badge"
                 {...(c.link
                   ? { href: c.link, target: "_blank", rel: "noopener noreferrer" }
                   : {})}
@@ -199,8 +199,9 @@ const awardGroups = [
 
 <style>
   .edu-heading {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     font-weight: 500;
+    letter-spacing: -0.02em;
     color: var(--text);
     margin: 64px 0 20px;
   }
@@ -209,12 +210,13 @@ const awardGroups = [
   .degrees-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 28px;
+    gap: 28px clamp(28px, 4vw, 48px);
   }
   .degree-card {
     display: flex;
-    gap: 20px;
-    padding: 24px;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-strong);
   }
   .degree-image {
     flex-shrink: 0;
@@ -233,10 +235,8 @@ const awardGroups = [
     object-fit: contain;
   }
   .degree-dates {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--accent);
-    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
   .degree-body h3 {
     font-size: 1.1rem;
@@ -250,7 +250,7 @@ const awardGroups = [
   }
   .degree-gpa {
     margin: 0.35rem 0 0;
-    font-size: 0.85rem;
+    font-size: 0.925rem;
     color: var(--muted);
   }
 
@@ -258,32 +258,21 @@ const awardGroups = [
   .degree-body .tags { margin-top: 10px; }
 
   /* Honors and awards */
-  .awards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 28px;
-  }
   .award-group {
-    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: 16px 24px;
+    padding-block: 24px;
+    border-top: 1px solid var(--line-strong);
   }
-  .award-group h3 {
-    font-size: 0.95rem;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
+  .award-group h3 { font-size: 1.05rem; }
   .award-group ul {
     list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 32px;
   }
-  .award-group li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .award-group li { display: flex; align-items: flex-start; gap: 12px; }
   .award-group img {
     width: 28px;
     height: 28px;
@@ -295,11 +284,11 @@ const awardGroups = [
     flex-direction: column;
   }
   .award-name {
-    font-size: 0.92rem;
+    font-size: 1rem;
     color: var(--text);
   }
   .award-meta {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     color: var(--muted);
   }
 
@@ -337,12 +326,13 @@ const awardGroups = [
   }
   .pub-authors {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.925rem;
     color: var(--muted);
   }
+  .pub-authors strong { font-weight: 600; color: var(--text); }
   .pub-venue {
     margin: 3px 0 0;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     color: var(--muted);
   }
   .pub-arrow {
@@ -354,17 +344,19 @@ const awardGroups = [
   /* Certifications */
   .certs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(28px, 4vw, 48px);
   }
   .cert-badge {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 14px;
-    padding: 16px 20px;
+    padding-block: 16px;
+    border-top: 1px solid var(--line-strong);
     text-decoration: none;
     color: inherit;
   }
+  a.cert-badge:hover .cert-name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   .cert-badge img {
     width: 40px;
     height: 40px;
@@ -376,12 +368,12 @@ const awardGroups = [
     flex-direction: column;
   }
   .cert-name {
-    font-size: 0.92rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--text);
   }
   .cert-meta {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     color: var(--muted);
   }
 
@@ -391,7 +383,8 @@ const awardGroups = [
 
   @media (max-width: 768px) {
     .degrees-grid,
-    .awards-grid,
+    .award-group,
+    .award-group ul,
     .certs-grid {
       grid-template-columns: 1fr;
     }

@@ -9,7 +9,8 @@ export interface Project {
   title: string;
   description: string;
   fullDescription: string;
-  images: string[];
+  images: string[]; // the first one is the cover
+  coverIsDiagram?: boolean; // show the whole cover on white instead of cropping it
   tags: string[];
   category: ("hardware" | "software")[];
   resources ? : ProjectResources[];
@@ -68,6 +69,7 @@ const allProjects: Project[] = [
 
 {
     slug: "RRA",
+    coverIsDiagram: true,
     title: "Reconfigurable Reflectarray for Biological Monitoring",
     description: "A modular, 518-element reconfigurable reflectarray that uses ambient Wi-Fi signals for non-invasive beehive monitoring and wireless link optimization.",
     fullDescription: `Team Bumble Beam's proposal for the 2027 IEEE AP-S Student Design Contest explores how everyday Wi-Fi signals can monitor honeybee colonies without opening the hive. The system is designed to be passive and receive-only, using unmodified commercial Wi-Fi transmitters as illuminators.
@@ -118,6 +120,7 @@ In communication mode, the array is designed to steer toward a desired signal an
 
   {
     slug: "BPF",
+    coverIsDiagram: true,
     title: "Coupled Line Bandpass Filter with 2nd Harmonic Suppression",
     description: "For the final project in passive microwave devices, as a part of a theoretical coherent radar system a coupled line bandpass filter was designed to operate between 2401 MHz − 2495 MHz with second harmonic suppression.",
     fullDescription: `Full detailed writeup for the bandpass filter project goes here.`,
@@ -153,6 +156,7 @@ In communication mode, the array is designed to steer toward a desired signal an
   },
   {
     slug: "1DFDFD",
+    coverIsDiagram: true,
     title: "1D Finite-Difference Frequency-Domain for Multi-layer Structure Scattering",
     description: "A MATLAB-based 1D FDFD solver for analyzing electromagnetic wave reflection and transmission through arbitrary multilayer structures.",
     fullDescription: "Developed a one-dimensional Finite-Difference Frequency-Domain (FDFD) formulation to investigate electromagnetic wave interactions with multilayer media. The solver supports an arbitrary number of material layers with independently configurable relative permittivity, relative permeability, electric conductivity, and magnetic conductivity. Users can define open or perfectly electrically conducting (PEC) boundary conditions and evaluate frequency-dependent reflection and transmission characteristics. The project explores applications in radar-absorbing structures, radomes, electromagnetic shielding, and other multilayer electromagnetic systems. Additional numerical experiments investigate the optimization of a five-layer structure by varying material properties to characterize and improve its electromagnetic scattering performance.",
@@ -255,6 +259,7 @@ The backend is a threaded Python HTTP server built only on the standard library,
 
   {
     slug: "kalman_filter",
+    coverIsDiagram: true,
     title: "Kalman Filter Implementation",
     description: "To create accurate estimates of the internal states of a non-linear, two-wheeled robot driving on a perforated surface with deterministic inputs and noisy measurements from RF sensors, an extended Kalman filter and Monte Carlo Kalman filter were implemented in  MATLAB and Simulink.",
     fullDescription: "To create accurate estimates of the internal states of a non-linear, two-wheeled robot driving on a perforated surface with deterministic inputs and noisy measurements from RF sensors, an extended Kalman filter and Monte Carlo Kalman filter were implemented in  MATLAB and Simulink.",
@@ -322,6 +327,7 @@ The backend is a threaded Python HTTP server built only on the standard library,
 
   {
     slug: "IR eavesdropper",
+    coverIsDiagram: true,
     title: "Infrared Eavesdropping",
     description: "Collaborated with Blane Miller and Cooper Hammond on an embedded systems project exposing vulnerabilities in infrared (IR) communication and proposing a secure alternative. This multidisciplinary project involved designing software, implementing signal processing techniques, and addressing security challenges in communication protocols.",
     fullDescription: "Collaborated with Blane Miller and Cooper Hammond on an embedded systems project exposing vulnerabilities in infrared (IR) communication and proposing a secure alternative. This multidisciplinary project involved designing software, implementing signal processing techniques, and addressing security challenges in communication protocols.",
@@ -364,6 +370,7 @@ The backend is a threaded Python HTTP server built only on the standard library,
   },
   {
     slug: "Antenna_Demo",
+    coverIsDiagram: true,
     title: "Antenna Demonstration Module",
     description: "For my first semester involved in undergraduate research I worked on the hardware and software for an antenna demonstration module that transmitted with one antenna and reported the relative gain at the second antenna. This allowed for the dynamic demonstration of antenna propagation phenomenon like free space path loss and polarization loss. The module used an all in one touch screen raspberry pi and an ADALM PLUTO software defined radio driven by GNU radio.",
     fullDescription: "The Antenna Demonstration module demonstrated two propagation phenomena: free space path loss and polarization loss. The module consisted of two antennas, a software defined radio, and an all-in-one touch screen Raspberry Pi Module. The software defined radio transmitted a signal from one antenna and the second received the signal and reported the relative gain on the output display which could be used to demonstrate the effects of free space path loss and polarization loss. The software defined radio was driven by GNU Radio.",
@@ -381,6 +388,7 @@ The backend is a threaded Python HTTP server built only on the standard library,
 
   {
     slug: "SEED_BOT",
+    coverIsDiagram: true,
     title: "SEED Lab Autonomous Robot",
     description: "For a course designed to expose electrical engineering students to the design process, myself and 3 other students designed a built an autonomoous robot that navigated a course using aruco markers with different colored arrows to indicate the direction the robot should turn. The robot was built using an arduino microcontroller, a motor driver, and a camera for computer vision.",
     fullDescription: "insert full description here",

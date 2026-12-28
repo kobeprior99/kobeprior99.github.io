@@ -10,6 +10,7 @@ export function getStaticPaths() {
   }));
 }
 const { project } = Astro.props;
+const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
 const images = project.images.map(resolveProjectImage);
 const many = images.length > 1;
 const typeLabel: Record<string, string> = {
@@ -103,6 +104,13 @@ const typeLabel: Record<string, string> = {
         />
       </section>
     )}
+
+    <nav class="next-project" aria-label="More projects">
+      <a href={`/projects/${next.slug}`}>
+        <span class="next-label">Next project</span>
+        <span class="next-title">{next.title} <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </nav>
   </article>
 
   <dialog class="lightbox" id="lightbox" aria-label="Image viewer">

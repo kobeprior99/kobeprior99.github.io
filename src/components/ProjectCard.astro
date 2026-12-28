@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects.ts";
+import { resolveProjectImage } from "../utils/images.ts";
+
+interface Props {
+  project: Project;
+  /** Wide card: picture beside the text on larger screens. */
+  lead?: boolean;
+  eager?: boolean;
+  headingLevel?: "h2" | "h3";
+}
+const { project, lead = false, eager = false, headingLevel: Heading = "h2" } = Astro.props;
+---
+
+<article class:list={["card", "project-card", { lead }]}>
+  <a href={`/projects/${project.slug}`} class="card-link">
+    <div class:list={["project-image", { diagram: project.coverIsDiagram }]}>
+      <Image
+        src={resolveProjectImage(project.images[0])}
+        alt=""
+        width={lead ? 1300 : 700}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+    </div>
+    <div class="project-info">
+      <Heading class="project-name">{project.title}</Heading>
+      <p class="project-desc">{project.description}</p>
+      <p class="project-topics">{project.tags.slice(0, 3).join(" · ")}</p>
+    </div>
+  </a>
+</article>
