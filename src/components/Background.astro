@@ -106,6 +106,14 @@
   let t = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Other components can pull the waves into the square wave without scrolling:
+  // dispatch 'signal-drive' with a level from 0 (free) to 1 (all harmonics locked).
+  let drive = 0;
+  window.addEventListener('signal-drive', (e: Event) => {
+    drive = clamp01((e as CustomEvent<number>).detail);
+    if (still) { lvl = drive; vel = 0; draw(); }
+  });
+
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
@@ -115,7 +123,7 @@
     scrollSpeed = dy > scrollSpeed
       ? scrollSpeed + (dy - scrollSpeed) * 0.3
       : scrollSpeed * HOLD;
-    const target = clamp01((scrollSpeed - SPEED_START) / (SPEED_FULL - SPEED_START));
+    const target = Math.max(drive, clamp01((scrollSpeed - SPEED_START) / (SPEED_FULL - SPEED_START)));
 
     // underdamped spring: overshoots on the way up, rings down on release
     vel += (STIFFNESS * (target - lvl) - DAMPING * vel) * DT;

@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Signal not found" description="There is no page at this address.">
+  <section class="wrap lost" aria-labelledby="lost-title">
+    <p class="lost-code" aria-hidden="true">404</p>
+    <div class="lost-copy">
+      <div aria-live="polite">
+        <h1 class="section-title" id="lost-title">Signal not found</h1>
+        <p class="lede" id="lost-text">Nothing is transmitting at <span class="lost-path" id="lost-path">this address</span>.</p>
+      </div>
+      <div class="lost-actions">
+        <a href="/" class="btn btn-primary">Return home <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/projects" class="btn">See my projects</a>
+        <button type="button" class="btn lost-scan" id="lost-scan" hidden>Scan for signal</button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* The waves are centered on the viewport and the square wave is 240px tall,
+     so the number is centered there too and the copy starts below it. */
+  .lost {
+    --band: 280px;
+    padding-top: max(16px, calc(50vh - var(--header-h) - var(--band) / 2));
+    padding-bottom: clamp(40px, 6vw, 72px);
+    text-align: center;
+  }
+  .lost-code {
+    display: grid;
+    place-items: center;
+    height: var(--band);
+    font-size: clamp(8rem, 34vw, 16rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+  .lost-path {
+    font-family: var(--mono);
+    font-size: 0.95em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .lost-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .lost-scan { min-width: 12.5rem; }
+  .lost-scan[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .lost-actions .btn { flex: 1 1 100%; }
+  }
+</style>
+
+<script>
+  const HARMONICS = 12;
+  const SCAN_MS = 3200;
+  const title = document.getElementById("lost-title")!;
+  const text = document.getElementById("lost-text")!;
+  const button = document.getElementById("lost-scan") as HTMLButtonElement;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let path = location.pathname;
+  try { path = decodeURIComponent(path); } catch {}
+  if (path.length > 60) path = `${path.slice(0, 59)}…`;
+  document.getElementById("lost-path")!.textContent = path;
+  const lostText = [...text.childNodes];
+
+  const drive = (level: number) =>
+    window.dispatchEvent(new CustomEvent("signal-drive", { detail: level }));
+
+  let state: "idle" | "scanning" | "locked" = "idle";
+  button.hidden = false;
+
+  function lock() {
+    state = "locked";
+    drive(1);
+    title.textContent = "Signal acquired";
+    text.textContent = "Twelve sine waves, one square wave. Still no page here, though.";
+    button.textContent = "Release signal";
+  }
+
+  function release() {
+    state = "idle";
+    drive(0);
+    title.textContent = "Signal not found";
+    text.replaceChildren(...lostText);
+    button.textContent = "Scan for signal";
+  }
+
+  button.addEventListener("click", () => {
+    if (state === "locked") return release();
+    if (state === "scanning") return;
+    if (still) return lock();
+    state = "scanning";
+    const start = performance.now();
+    requestAnimationFrame(function step(now) {
+      const p = Math.min(Math.max((now - start) / SCAN_MS, 0), 1);
+      drive(p);
+      button.textContent = `Harmonic ${Math.max(1, Math.ceil(p * HARMONICS))} of ${HARMONICS}`;
+      p < 1 ? requestAnimationFrame(step) : lock();
+    });
+  });
+</script>
