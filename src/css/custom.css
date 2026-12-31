@@ -625,12 +625,6 @@ a.card:hover, .card:has(.card-link:hover) {
 @media (max-width: 620px) {
     .hero { grid-template-columns: 1fr; }
 }
-@media (max-width: 360px) {
-    .site-header .wrap { gap: 0; }
-    .site-nav { gap: 0; }
-    .site-nav a { padding: 0 6px; }
-}
-
 @media (max-width: 560px) {
     .site-nav a { padding: 0 8px; font-size: 0.9rem; }
     #theme-toggle { margin-left: 0; }
@@ -638,4 +632,15 @@ a.card:hover, .card:has(.card-link:hover) {
     .footer-top { flex-direction: column; align-items: flex-start; }
     .resource-link { grid-template-columns: 1fr auto; }
     .resource-type { grid-column: 1 / -1; }
+}
+/* Phones: keep four links, the logo and the theme button on one line. */
+@media (max-width: 430px) {
+    .site-header .wrap { gap: 4px; }
+    .site-nav { gap: 0; }
+    .site-nav a { padding: 0 6px; }
+}
+@media (max-width: 374px) {
+    .site-header .wrap { width: calc(100% - 24px); gap: 0; }
+    .site-nav a { padding: 0 4px; font-size: 0.8125rem; }
+    .brand img { width: 32px; height: 32px; }
 }

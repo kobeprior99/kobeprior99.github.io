@@ -1,0 +1,106 @@
+---
+// One full-screen player, shared by every VideoCard on the page.
+---
+
+<dialog class="video-player" aria-label="Video player">
+  <!-- Browsers refuse to make a <dialog> itself full screen, so this fills it. -->
+  <div class="stage">
+    <button type="button" class="btn btn-primary close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+      Back to videos
+    </button>
+    <div class="frame"></div>
+  </div>
+</dialog>
+
+<style>
+  .video-player {
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #000;
+  }
+  .stage {
+    --bar: 64px;
+    display: grid;
+    grid-template-rows: var(--bar) minmax(0, 1fr);
+    width: 100%;
+    height: 100%;
+    background: #000;
+  }
+  .close { place-self: center start; margin-left: 12px; }
+  .close:focus-visible { outline-color: #fff; }
+  .frame {
+    --ratio: 16 / 9;
+    place-self: center;
+    width: min(100%, calc((100dvh - var(--bar)) * var(--ratio)));
+    aspect-ratio: var(--ratio);
+  }
+  .frame.short { --ratio: 9 / 16; }
+  /* The iframe is added by script, so it has no scoped class. */
+  .frame :global(iframe) { display: block; width: 100%; height: 100%; border: 0; }
+  :global(html:has(.video-player[open])) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".video-player")!;
+  const stage = dialog.querySelector<HTMLElement>(".stage")!;
+  const frame = dialog.querySelector<HTMLElement>(".frame")!;
+  let opener: HTMLAnchorElement | undefined;
+
+  // Without JavaScript, or with a modified click, the link opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-video]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+
+      // iPhones can't make a page element full screen, but without playsinline
+      // they open the video in their own full-screen player.
+      const canFullscreen = document.fullscreenEnabled;
+      const player = document.createElement("iframe");
+      player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=${canFullscreen ? 1 : 0}&rel=0`;
+      player.title = link.dataset.title!;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.classList.toggle("short", "short" in link.dataset);
+      frame.replaceChildren(player);
+      dialog.showModal();
+      player.focus();
+
+      // If full screen is refused, the dialog still fills the window.
+      if (canFullscreen) {
+        stage.requestFullscreen().then(() => {
+          if (!dialog.open) return document.exitFullscreen();
+        }).catch(() => {});
+      }
+    });
+  });
+
+  dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
+
+  // Escape leaves full screen, which also closes the player. YouTube doesn't know
+  // the stage is already full screen, so its full-screen button asks to enter it
+  // again from the iframe. Treat that as leaving too.
+  let stageWasFullscreen = false;
+  document.addEventListener("fullscreenchange", () => {
+    const current = document.fullscreenElement;
+    const pressedButton = stageWasFullscreen && current?.tagName === "IFRAME";
+    stageWasFullscreen = current === stage;
+    if ((!current || pressedButton) && dialog.open) dialog.close();
+  });
+
+  dialog.addEventListener("close", async () => {
+    frame.replaceChildren(); // Stops playback.
+    // The stage and the iframe can both be full screen, and each exit undoes one.
+    for (let i = 0; i < 2 && document.fullscreenElement && !dialog.open; i++) {
+      await document.exitFullscreen().catch(() => {});
+    }
+    // Leaving full screen can drop focus, so put it back on the card.
+    if (!dialog.open) opener?.focus({ preventScroll: true });
+  });
+</script>

@@ -1,0 +1,90 @@
+{
+  "videos": [
+    {
+      "id": "Z9FZn6cfWzA",
+      "title": "pixel filters narrated",
+      "published": "2026-12-31T20:19:05+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/Z9FZn6cfWzA/maxresdefault.jpg"
+    },
+    {
+      "id": "-7l3x9Y5hrE",
+      "title": "How to Design a Patch Antenna in HFSS (Full 2026 Tutorial)",
+      "published": "2026-12-10T09:09:06+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/-7l3x9Y5hrE/maxresdefault.jpg"
+    },
+    {
+      "id": "5gcCRpNIOvo",
+      "title": "The Operator Norm",
+      "published": "2026-12-02T03:16:18+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/5gcCRpNIOvo/maxresdefault.jpg"
+    },
+    {
+      "id": "_vqR5nEzFQ4",
+      "title": "Voltage Divider in  20 seconds",
+      "published": "2026-02-23T15:01:05+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/_vqR5nEzFQ4/hqdefault.jpg"
+    },
+    {
+      "id": "mMOBx55ydpw",
+      "title": "Circuit Analysis: Superposition",
+      "published": "2025-09-28T21:16:36+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/mMOBx55ydpw/maxresdefault.jpg"
+    },
+    {
+      "id": "CICG3YnUVNI",
+      "title": "Op Amps, but it make sense",
+      "published": "2025-09-28T06:48:32+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/CICG3YnUVNI/maxresdefault.jpg"
+    }
+  ],
+  "shorts": [
+    {
+      "id": "b2m-j7HjtSE",
+      "title": "VNA Calibration Explained: Short, Open, Load, Through (SOLT)",
+      "published": "2026-12-31T19:03:11+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/b2m-j7HjtSE/oardefault.jpg"
+    },
+    {
+      "id": "AmPuBkWJI0Q",
+      "title": "Phased Array: Beam Steering",
+      "published": "2026-12-31T15:00:04+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/AmPuBkWJI0Q/oardefault.jpg"
+    },
+    {
+      "id": "QGzbAewRGg0",
+      "title": "Link Budget Explained: Will the Signal Be Strong Enough?",
+      "published": "2026-12-31T02:02:16+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/QGzbAewRGg0/oardefault.jpg"
+    },
+    {
+      "id": "0bUJtzJMyjo",
+      "title": "Isolation resistor in Wilkinson power divider",
+      "published": "2026-12-30T15:00:33+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/0bUJtzJMyjo/oardefault.jpg"
+    },
+    {
+      "id": "M63P7oAkNs4",
+      "title": "Why Does e^(jωt) Spin?",
+      "published": "2026-12-29T22:02:53+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/M63P7oAkNs4/oardefault.jpg"
+    },
+    {
+      "id": "xFBDqa615CQ",
+      "title": "3.4x More Bandwidth With One Extra L-Section",
+      "published": "2026-12-29T15:00:17+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/xFBDqa615CQ/oardefault.jpg"
+    },
+    {
+      "id": "9kBb2ua6hf8",
+      "title": "Impedance Matching on the Smith Chart",
+      "published": "2026-12-28T18:23:06+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/9kBb2ua6hf8/oardefault.jpg"
+    },
+    {
+      "id": "lpMZN3ryBkA",
+      "title": "How to Read a Smith Chart in 30 Seconds",
+      "published": "2026-12-24T15:00:21+00:00",
+      "thumbnail": "https://i.ytimg.com/vi/lpMZN3ryBkA/oardefault.jpg"
+    }
+  ]
+}

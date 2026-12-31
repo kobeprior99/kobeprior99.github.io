@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+import VideoCard from "../components/VideoCard.astro";
+import VideoPlayer from "../components/VideoPlayer.astro";
+import { channelUrl, getVideos } from "../utils/youtube.ts";
+
+const [videos, shorts] = await Promise.all([getVideos("videos", 6), getVideos("shorts", 8)]);
+---
+
+<Layout title="Videos" description="Recent YouTube videos and Shorts by Kobe Prior on antennas, RF, circuits and math.">
+  <section class="wrap page" aria-labelledby="videos-title">
+    <div class="page-head">
+      <h1 class="page-title" id="videos-title">Videos</h1>
+      <p class="lede">
+        Antennas, RF, circuits and math, explained on my YouTube channel,{" "}
+        <a class="inline-link" href={channelUrl} target="_blank" rel="noopener noreferrer">KobeTutors</a>.
+      </p>
+    </div>
+
+    <div class="section-row">
+      <h2 class="section-title">Recent videos</h2>
+      <a class="all-link" href={`${channelUrl}/videos`} target="_blank" rel="noopener noreferrer">
+        All videos <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <ul class="videos-grid" role="list">
+      {videos.map((video, i) => <li><VideoCard video={video} eager={i < 3} /></li>)}
+    </ul>
+
+    <div class="section-row shorts-row">
+      <h2 class="section-title">Recent Shorts</h2>
+      <a class="all-link" href={`${channelUrl}/shorts`} target="_blank" rel="noopener noreferrer">
+        All Shorts <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <ul class="shorts-grid" role="list">
+      {shorts.map((video) => <li><VideoCard video={video} short /></li>)}
+    </ul>
+  </section>
+  <VideoPlayer />
+</Layout>
+
+<style>
+  .videos-grid,
+  .shorts-grid {
+    display: grid;
+    gap: 24px;
+    list-style: none;
+  }
+  .videos-grid { grid-template-columns: minmax(0, 1fr); }
+  .shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shorts-row { margin-top: clamp(48px, 7vw, 80px); }
+
+  @media (max-width: 619px) { .shorts-grid { gap: 14px; } }
+  @media (min-width: 620px) { .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .videos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shorts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

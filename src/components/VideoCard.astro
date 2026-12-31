@@ -1,0 +1,72 @@
+---
+import type { Video } from "../utils/youtube.ts";
+
+interface Props {
+  video: Video;
+  short?: boolean;
+  eager?: boolean;
+}
+const { video, short = false, eager = false } = Astro.props;
+const href = short
+  ? `https://www.youtube.com/shorts/${video.id}`
+  : `https://www.youtube.com/watch?v=${video.id}`;
+const date = new Date(video.published).toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "America/Denver",
+});
+---
+
+<article class:list={["card", "video-card", { short }]}>
+  <a href={href} class="card-link" target="_blank" rel="noopener noreferrer" data-video={video.id} data-title={video.title} data-short={short ? "" : undefined}>
+    <div class="video-media">
+      <img src={video.thumbnail} alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+      <span class="video-play" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </div>
+    <div class="video-info">
+      <h3>{video.title}</h3>
+      <time datetime={video.published}>{date}</time>
+    </div>
+  </a>
+</article>
+
+<style>
+  .video-card { height: 100%; overflow: hidden; }
+  .video-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .short .video-media { aspect-ratio: 9 / 16; }
+  .video-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-play {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .card-link:hover .video-play { background: var(--accent-hover); }
+  .video-info { padding: 14px 16px 16px; }
+  .video-info h3 { font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .video-info time {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+</style>

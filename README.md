@@ -31,6 +31,7 @@ This portfolio includes:
 - **About** — Background, resume, my week represented in weeks, and experience in a timeline
 - **Projects** — hardware and software
 - **Education** — Full educational record, honors, awards, and certificates
+- **Videos** — Recent YouTube videos and Shorts, refreshed daily
 
 ---
 
